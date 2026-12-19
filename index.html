@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spruch des Tages – Lebensweisheiten & Zitate</title>
+
+    <style>
+        /* Grundlegende Reset-Regeln & Systemschriften (100 % lokal, keine externen Server) */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --font-serif: Georgia, "Times New Roman", Times, serif;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --color-cream: #FCFBF8;
+            --color-sage: #B7CEBE;
+            --color-rose: #E8C5C8;
+            --color-lavender: #D5C9E2;
+            --color-sky: #C3DCE8;
+            --color-ink: #2F3633;
+            --color-muted: #68736E;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background-color: #FAF8F5;
+            color: var(--color-ink);
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        /* Subtile Aquarell-Papier-Textur & Hintergrund-Atmosphäre */
+        ::selection {
+            background-color: rgba(232, 197, 200, 0.4);
+        }
+
+        /* Feines SVG-Rauschmuster für Papier-Haptik */
+        .paper-texture {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.35;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.14'/%3E%3C/svg%3E");
+        }
+
+        /* Weiche organische Aquarell-Farbwolken */
+        .watercolor-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.58;
+            z-index: -1;
+            pointer-events: none;
+            animation: floatSlow 22s ease-in-out infinite alternate;
+        }
+
+        .blob-sage {
+            width: 45vw;
+            height: 45vw;
+            min-width: 300px;
+            min-height: 300px;
+            background: radial-gradient(circle, #B7CEBE 0%, rgba(183, 206, 190, 0) 72%);
+            top: -10%;
+            left: -8%;
+        }
+
+        .blob-rose {
+            width: 48vw;
+            height: 48vw;
+            min-width: 320px;
+            min-height: 320px;
+            background: radial-gradient(circle, #E8C5C8 0%, rgba(232, 197, 200, 0) 72%);
+            bottom: -12%;
+            right: -8%;
+            animation-delay: -6s;
+        }
+
+        .blob-lavender {
+            width: 40vw;
+            height: 40vw;
+            min-width: 280px;
+            min-height: 280px;
+            background: radial-gradient(circle, #D5C9E2 0%, rgba(213, 201, 226, 0) 70%);
+            top: 35%;
+            right: 5%;
+            animation-delay: -11s;
+        }
+
+        .blob-sky {
+            width: 42vw;
+            height: 42vw;
+            min-width: 280px;
+            min-height: 280px;
+            background: radial-gradient(circle, #C3DCE8 0%, rgba(195, 220, 232, 0) 70%);
+            bottom: 15%;
+            left: 2%;
+            animation-delay: -16s;
+        }
+
+        @keyframes floatSlow {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(22px, -18px) scale(1.05); }
+            100% { transform: translate(-15px, 20px) scale(0.97); }
+        }
+
+        /* Aquarell-Karten-Stil */
+        .watercolor-card {
+            background: rgba(255, 254, 251, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 20px 50px -15px rgba(95, 110, 102, 0.12),
+                0 4px 20px -5px rgba(183, 206, 190, 0.18),
+                inset 0 0 40px rgba(255, 255, 255, 0.6);
+        }
+
+        /* Sanfte Text-Übergänge */
+        .quote-transition {
+            transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .quote-hidden { opacity: 0; transform: translateY(8px); }
+        .quote-visible { opacity: 1; transform: translateY(0); }
+
+        /* Dezente Scrollbar für Favoritenliste */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(183, 206, 190, 0.6); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(145, 175, 155, 0.8); }
+
+        /* Vollständige lokale Utility-Klassen (Ersatz für Tailwind CDN) */
+        .font-serif { font-family: var(--font-serif); }
+        .font-sans { font-family: var(--font-sans); }
+        .text-watercolor-ink { color: var(--color-ink); }
+        .text-watercolor-muted { color: var(--color-muted); }
+        .text-watercolor-muted\/80 { color: rgba(104, 115, 110, 0.8); }
+        .text-\[\#8AA896\] { color: #8AA896; }
+        .text-\[\#B7CEBE\] { color: #B7CEBE; }
+        .text-\[\#B7CEBE\]\/75 { color: rgba(183, 206, 190, 0.75); }
+        .text-\[\#3F5749\] { color: #3F5749; }
+        .text-\[\#364D40\] { color: #364D40; }
+        .text-\[\#28382F\] { color: #28382F; }
+        .text-\[\#4C4159\] { color: #4C4159; }
+        .text-\[\#C98A90\] { color: #C98A90; }
+        .text-\[\#5B7A68\] { color: #5B7A68; }
+        .text-\[\#FCFBF8\] { color: #FCFBF8; }
+
+        .bg-white\/60 { background-color: rgba(255, 255, 255, 0.6); }
+        .bg-white\/75 { background-color: rgba(255, 255, 255, 0.75); }
+        .bg-white\/55 { background-color: rgba(255, 255, 255, 0.55); }
+        .bg-\[\#B7CEBE\] { background-color: #B7CEBE; }
+        .bg-\[\#B7CEBE\]\/30 { background-color: rgba(183, 206, 190, 0.3); }
+        .bg-\[\#B7CEBE\]\/35 { background-color: rgba(183, 206, 190, 0.35); }
+        .bg-\[\#D5C9E2\]\/35 { background-color: rgba(213, 201, 226, 0.35); }
+        .bg-\[\#E8C5C8\]\/25 { background-color: rgba(232, 197, 200, 0.25); }
+        .bg-\[\#6E967E\] { background-color: #6E967E; }
+        .bg-\[\#2F3633\]\/90 { background-color: rgba(47, 54, 51, 0.9); }
+
+        .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-from), var(--tw-gradient-via, transparent), var(--tw-gradient-to)); }
+        .bg-gradient-to-l { background-image: linear-gradient(to left, var(--tw-gradient-from), var(--tw-gradient-to)); }
+        .from-transparent { --tw-gradient-from: transparent; }
+        .to-\[\#9BB5A5\] { --tw-gradient-to: #9BB5A5; }
+        .from-\[\#B7CEBE\]\/80 { --tw-gradient-from: rgba(183, 206, 190, 0.8); }
+        .via-\[\#C8DCD0\]\/85 { --tw-gradient-via: rgba(200, 220, 208, 0.85); }
+        .to-\[\#C3DCE8\]\/80 { --tw-gradient-to: rgba(195, 220, 232, 0.8); }
+
+        .hover\:from-\[\#A8C4B1\]:hover { --tw-gradient-from: #A8C4B1; }
+        .hover\:to-\[\#B3D1E0\]:hover { --tw-gradient-to: #B3D1E0; }
+        .hover\:bg-white:hover { background-color: #FFFFFF; }
+        .hover\:bg-white\/80:hover { background-color: rgba(255, 255, 255, 0.8); }
+        .hover\:bg-\[\#E8C5C8\]\/25:hover { background-color: rgba(232, 197, 200, 0.25); }
+        .hover\:text-watercolor-ink:hover { color: var(--color-ink); }
+        .hover\:text-\[\#B8656D\]:hover { color: #B8656D; }
+        .hover\:underline:hover { text-decoration: underline; }
+        .hover\:shadow:hover { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.06); }
+        .active\:scale-\[0\.98\]:active { transform: scale(0.98); }
+        .active\:scale-\[0\.97\]:active { transform: scale(0.97); }
+        .group:hover .group-hover\:rotate-180 { transform: rotate(180deg); }
+
+        .border { border-width: 1px; border-style: solid; }
+        .border-t { border-top-width: 1px; border-top-style: solid; }
+        .border-white { border-color: #FFFFFF; }
+        .border-white\/80 { border-color: rgba(255, 255, 255, 0.8); }
+        .border-white\/15 { border-color: rgba(255, 255, 255, 0.15); }
+        .border-\[\#B7CEBE\]\/50 { border-color: rgba(183, 206, 190, 0.5); }
+        .border-\[\#B7CEBE\]\/60 { border-color: rgba(183, 206, 190, 0.6); }
+        .border-\[\#D5C9E2\]\/60 { border-color: rgba(213, 201, 226, 0.6); }
+        .border-\[\#E8C5C8\]\/60 { border-color: rgba(232, 197, 200, 0.6); }
+        .border-\[\#E6E2DA\]\/70 { border-color: rgba(230, 226, 218, 0.7); }
+
+        .rounded-full { border-radius: 9999px; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+
+        .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
+        .shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03); }
+        .backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+        .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+        .min-h-screen { min-height: 100vh; }
+        .min-h-\[170px\] { min-height: 170px; }
+        .max-h-72 { max-height: 18rem; }
+        .max-w-2xl { max-width: 42rem; }
+        .w-full { width: 100%; }
+        .w-1\.5 { width: 0.375rem; } .h-1\.5 { height: 0.375rem; }
+        .w-2 { width: 0.5rem; } .h-2 { height: 0.5rem; }
+        .w-4 { width: 1rem; } .h-4 { height: 1rem; }
+        .w-5 { width: 1.25rem; } .h-5 { height: 1.25rem; }
+        .w-8 { width: 2rem; } .h-\[1px\] { height: 1px; }
+        .w-36 { width: 9rem; } .h-36 { height: 9rem; }
+        .w-48 { width: 12rem; }
+
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .inline-block { display: inline-block; }
+        .hidden { display: none; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .flex-1 { flex: 1 1 0%; }
+        .shrink-0 { flex-shrink: 0; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+
+        .p-2 { padding: 0.5rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .pt-6 { padding-top: 1.5rem; }
+        .pr-1 { padding-right: 0.25rem; }
+        .pb-2 { padding-bottom: 0.5rem; }
+
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .my-auto { margin-top: auto; margin-bottom: auto; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-1\.5 { margin-top: 0.375rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 0.75rem; }
+        .mt-5 { margin-top: 1.25rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .mt-8 { margin-top: 2rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .-mt-1 { margin-top: -0.25rem; }
+
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .fixed { position: fixed; }
+        .-top-6 { top: -1.5rem; }
+        .-right-6 { right: -1.5rem; }
+        .-bottom-8 { bottom: -2rem; }
+        .-left-8 { left: -2rem; }
+        .bottom-6 { bottom: 1.5rem; }
+        .left-1\/2 { left: 50%; }
+        .-translate-x-1\/2 { transform: translateX(-50%); }
+        .translate-y-0 { transform: translate(-50%, 0); }
+        .translate-y-3 { transform: translate(-50%, 0.75rem); }
+        .rotate-180 { transform: rotate(180deg); }
+        .scale-110 { transform: scale(1.1); }
+        .z-10 { z-index: 10; }
+        .z-50 { z-index: 50; }
+
+        .text-center { text-align: center; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.5rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        .text-5xl { font-size: 3rem; line-height: 1; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .italic { font-style: italic; }
+        .not-italic { font-style: normal; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-tight { letter-spacing: -0.025em; }
+        .tracking-wide { letter-spacing: 0.025em; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .tracking-widest { letter-spacing: 0.1em; }
+        .leading-none { line-height: 1; }
+        .leading-snug { line-height: 1.375; }
+
+        .overflow-hidden { overflow: hidden; }
+        .overflow-y-auto { overflow-y: auto; }
+        .pointer-events-none { pointer-events: none; }
+        .select-none { user-select: none; -webkit-user-select: none; }
+        .cursor-pointer { cursor: pointer; }
+        .opacity-0 { opacity: 0; }
+        .opacity-100 { opacity: 1; }
+        .opacity-30 { opacity: 0.3; }
+        .opacity-35 { opacity: 0.35; }
+
+        .transition-all { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .transition-colors { transition: color 0.2s, background-color 0.2s, border-color 0.2s; }
+        .transition-transform { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .duration-200 { transition-duration: 200ms; }
+        .duration-300 { transition-duration: 300ms; }
+        .duration-500 { transition-duration: 500ms; }
+
+        button {
+            font-family: inherit;
+            background: transparent;
+            border: 0;
+            padding: 0;
+        }
+        blockquote, h1, h2, p { margin: 0; }
+
+        /* Responsive Styles (sm >= 640px, md >= 768px) */
+        @media (min-width: 640px) {
+            .sm\:inline { display: inline; }
+            .sm\:justify-start { justify-content: flex-start; }
+            .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+            .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+            .sm\:p-6 { padding: 1.5rem; }
+            .sm\:p-10 { padding: 2.5rem; }
+            .sm\:mt-4 { margin-top: 1rem; }
+            .sm\:mt-10 { margin-top: 2.5rem; }
+            .sm\:mb-8 { margin-bottom: 2rem; }
+            .sm\:min-h-\[190px\] { min-height: 190px; }
+            .sm\:w-44 { width: 11rem; } .sm\:h-44 { height: 11rem; }
+            .sm\:w-64 { width: 16rem; }
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+            .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+            .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+            .sm\:text-6xl { font-size: 3.75rem; line-height: 1; }
+            .sm\:leading-relaxed { line-height: 1.625; }
+        }
+
+        @media (min-width: 768px) {
+            .md\:p-12 { padding: 3rem; }
+            .md\:text-6xl { font-size: 3.75rem; line-height: 1; }
+            .md\:text-\[2rem\] { font-size: 2rem; line-height: 1.45; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between py-6 px-4 sm:py-10 sm:px-6 selection:bg-[#E8C5C8]/40">
+
+    <!-- Subtile Papier-Textur -->
+    <div class="paper-texture" aria-hidden="true"></div>
+
+    <!-- Weiche Aquarell-Farbflecken im Hintergrund -->
+    <div class="watercolor-blob blob-sage" aria-hidden="true"></div>
+    <div class="watercolor-blob blob-rose" aria-hidden="true"></div>
+    <div class="watercolor-blob blob-lavender" aria-hidden="true"></div>
+    <div class="watercolor-blob blob-sky" aria-hidden="true"></div>
+
+    <!-- Organischer Aquarell-Pinselstrich / Botanik-Akzent oben -->
+    <header class="w-full max-w-2xl text-center relative z-10 mt-2 sm:mt-4">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 border border-white/80 shadow-sm text-xs sm:text-sm font-medium text-watercolor-muted mb-4 backdrop-blur-sm">
+            <svg class="w-4 h-4 text-[#8AA896]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span id="current-date">Lade Datum...</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-watercolor-ink relative inline-block">
+            Spruch des Tages
+            <!-- Zarter Aquarell-Unterstrich -->
+            <svg class="w-48 sm:w-64 h-4 mx-auto -mt-1 text-[#B7CEBE]/75" viewBox="0 0 240 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 11C55 4 140 3 236 10" stroke="url(#brushGrad)" stroke-width="6" stroke-linecap="round"/>
+                <defs>
+                    <linearGradient id="brushGrad" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#B7CEBE" stop-opacity="0.2"/>
+                        <stop offset="35%" stop-color="#B7CEBE" stop-opacity="0.85"/>
+                        <stop offset="75%" stop-color="#E8C5C8" stop-opacity="0.85"/>
+                        <stop offset="100%" stop-color="#D5C9E2" stop-opacity="0.2"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </h1>
+        <p class="text-xs sm:text-sm text-watercolor-muted mt-1 tracking-wide">
+            Ein stiller Moment der Inspiration für deinen Tag
+        </p>
+    </header>
+
+    <!-- Hauptbereich: Zitat-Karte -->
+    <main class="w-full max-w-2xl my-auto py-6 relative z-10">
+        <article class="watercolor-card rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden transition-all duration-300">
+            
+            <!-- Zarte botanische Aquarell-Illustration in der oberen rechten Ecke -->
+            <svg class="absolute -top-6 -right-6 w-36 h-36 sm:w-44 sm:h-44 opacity-35 pointer-events-none select-none" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="145" cy="55" r="48" fill="#E8C5C8" fill-opacity="0.45"/>
+                <circle cx="115" cy="35" r="35" fill="#B7CEBE" fill-opacity="0.45"/>
+                <circle cx="165" cy="90" r="32" fill="#D5C9E2" fill-opacity="0.45"/>
+                <path d="M175 15C150 45 130 85 118 135" stroke="#7D9687" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.6"/>
+                <path d="M148 48C132 45 122 52 118 62C128 64 140 58 148 48Z" fill="#9BB5A5" fill-opacity="0.5"/>
+                <path d="M138 72C152 68 164 74 168 84C156 86 144 82 138 72Z" fill="#9BB5A5" fill-opacity="0.5"/>
+                <path d="M130 96C115 92 104 98 100 108C112 110 123 105 130 96Z" fill="#9BB5A5" fill-opacity="0.5"/>
+            </svg>
+
+            <!-- Zarte botanische Aquarell-Illustration unten links -->
+            <svg class="absolute -bottom-8 -left-8 w-36 h-36 opacity-30 pointer-events-none select-none" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="150" r="45" fill="#C3DCE8" fill-opacity="0.55"/>
+                <circle cx="85" cy="165" r="34" fill="#B7CEBE" fill-opacity="0.5"/>
+            </svg>
+
+            <!-- Obere Statusleiste in der Karte -->
+            <div class="flex items-center justify-center sm:justify-start gap-2 mb-6 sm:mb-8 relative z-10">
+                <span id="daily-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#B7CEBE]/30 text-[#3F5749] border border-[#B7CEBE]/50">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#6E967E]"></span>
+                    <span id="badge-text">Heutiger Tagesspruch</span>
+                </span>
+            </div>
+
+            <!-- Zitat & Autor Container -->
+            <div id="quote-container" class="quote-transition quote-visible min-h-[170px] sm:min-h-[190px] flex flex-col justify-center items-center text-center relative z-10 px-1 sm:px-4">
+                <!-- Stilisierte Aquarell-Blüte / botanisches Symbol -->
+                <div class="mb-4 flex items-center justify-center select-none" aria-hidden="true">
+                    <svg class="w-10 h-10 opacity-85" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Zarte Blütenblätter -->
+                        <circle cx="24" cy="14" r="7" fill="#E8C5C8" fill-opacity="0.7"/>
+                        <circle cx="33" cy="21" r="7" fill="#D5C9E2" fill-opacity="0.65"/>
+                        <circle cx="29" cy="31" r="7" fill="#E8C5C8" fill-opacity="0.6"/>
+                        <circle cx="19" cy="31" r="7" fill="#C3DCE8" fill-opacity="0.6"/>
+                        <circle cx="15" cy="21" r="7" fill="#B7CEBE" fill-opacity="0.7"/>
+                        <!-- Blütenmitte -->
+                        <circle cx="24" cy="24" r="4.5" fill="#FCFBF8"/>
+                        <circle cx="24" cy="24" r="2.2" fill="#9BB5A5"/>
+                    </svg>
+                </div>
+                
+                <blockquote id="quote-text" class="font-serif text-2xl sm:text-3xl md:text-[2rem] leading-snug sm:leading-relaxed font-medium text-watercolor-ink italic">
+                    Lade Inspiration...
+                </blockquote>
+
+                <div id="quote-author-row" class="mt-6 flex items-center justify-center gap-3 hidden">
+                    <span class="w-8 h-[1px] bg-gradient-to-r from-transparent to-[#9BB5A5]"></span>
+                    <cite id="quote-author" class="not-italic font-sans text-xs sm:text-sm font-semibold uppercase tracking-widest text-watercolor-muted">
+                    </cite>
+                    <span class="w-8 h-[1px] bg-gradient-to-l from-transparent to-[#9BB5A5]"></span>
+                </div>
+            </div>
+
+            <!-- Aktions-Buttons -->
+            <div class="mt-8 sm:mt-10 pt-6 border-t border-[#E6E2DA]/70 flex flex-wrap items-center justify-center gap-3 relative z-10">
+                
+                <!-- Hauptbutton: Neuer zufälliger Spruch -->
+                <button id="btn-new-quote" type="button" class="group inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-2xl font-sans text-sm font-semibold text-[#28382F] bg-gradient-to-r from-[#B7CEBE]/80 via-[#C8DCD0]/85 to-[#C3DCE8]/80 hover:from-[#A8C4B1] hover:to-[#B3D1E0] active:scale-[0.98] shadow-sm hover:shadow transition-all duration-200 border border-white/80 cursor-pointer">
+                    <svg id="icon-shuffle" class="w-4 h-4 text-[#364D40] transition-transform duration-500 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span>Neuer Spruch</span>
+                </button>
+
+                <!-- Favoriten-Herz Button -->
+                <button id="btn-favorite" type="button" aria-label="Als Favorit speichern" title="Als Favorit merken" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl font-sans text-sm font-medium text-watercolor-ink bg-white/75 hover:bg-white active:scale-[0.97] border border-white shadow-sm transition-all duration-200 cursor-pointer">
+                    <svg id="icon-heart" class="w-5 h-5 text-[#C98A90] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                    <span class="hidden sm:inline" id="fav-btn-label">Merken</span>
+                </button>
+
+                <!-- Kopieren Button -->
+                <button id="btn-copy" type="button" aria-label="Spruch kopieren" title="Spruch in die Zwischenablage kopieren" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl font-sans text-sm font-medium text-watercolor-ink bg-white/75 hover:bg-white active:scale-[0.97] border border-white shadow-sm transition-all duration-200 cursor-pointer">
+                    <svg class="w-4 h-4 text-watercolor-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span>Kopieren</span>
+                </button>
+            </div>
+        </article>
+
+        <!-- Aufklappbarer Favoriten-Bereich -->
+        <div class="mt-5 flex flex-col items-center">
+            <button id="btn-toggle-favorites" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-watercolor-muted hover:text-watercolor-ink bg-white/55 hover:bg-white/80 border border-white/80 backdrop-blur-sm transition-all cursor-pointer shadow-xs">
+                <svg class="w-4 h-4 text-[#C98A90]" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span>Meine Lieblings-Sprüche (<span id="favorites-count">0</span>)</span>
+                <svg id="icon-chevron" class="w-4 h-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+
+            <!-- Favoriten-Drawer -->
+            <div id="favorites-panel" class="w-full max-w-2xl mt-3 hidden">
+                <div class="watercolor-card rounded-3xl p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-watercolor-ink">Gespeicherte Herzenssprüche</h2>
+                        <button id="btn-back-to-daily" type="button" class="text-xs font-medium text-[#5B7A68] hover:underline cursor-pointer">
+                            Zum heutigen Tagesspruch
+                        </button>
+                    </div>
+                    
+                    <div id="favorites-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                        <!-- Wird dynamisch per JS gefüllt -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Dezenter Footer -->
+    <footer class="w-full max-w-2xl text-center text-xs text-watercolor-muted/80 relative z-10 pb-2">
+        <p>Jeden Tag ein neuer Gedanke · Lokal für dich gespeichert</p>
+    </footer>
+
+    <!-- Schwebende Toast-Benachrichtigung -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="px-5 py-2.5 rounded-full bg-[#2F3633]/90 text-[#FCFBF8] text-xs sm:text-sm font-medium shadow-lg backdrop-blur-md flex items-center gap-2 border border-white/15">
+            <span class="w-2 h-2 rounded-full bg-[#B7CEBE]"></span>
+            <span id="toast-message">Nachricht</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Ausschließlich deine hochgeladenen 516 Affirmationen & Sprüche:
+         * - 366 Affirmationen, Sprüche & Weisheiten für das ganze Jahr
+         * - 150 Affirmationen & Sprüche für Arbeit und Zusammenarbeit
+         */
+        const QUOTES = [
+            { id: 1, text: "Ich darf Dinge in meinem eigenen Tempo erledigen.", author: "Für das ganze Jahr" },
+            { id: 2, text: "Heute richte ich meinen Blick auf das, was gut läuft.", author: "Für das ganze Jahr" },
+            { id: 3, text: "Ich bin genug, genau so, wie ich bin.", author: "Für das ganze Jahr" },
+            { id: 4, text: "Nicht alles, was dringend wirkt, ist auch wichtig.", author: "Für das ganze Jahr" },
+            { id: 5, text: "Ich vertraue darauf, dass ich für jedes Problem eine Lösung finde.", author: "Für das ganze Jahr" },
+            { id: 6, text: "Ein tiefer Atemzug reicht oft, um neu anzufangen.", author: "Für das ganze Jahr" },
+            { id: 7, text: "Ich bin dankbar für diesen neuen Morgen und seine Möglichkeiten.", author: "Für das ganze Jahr" },
+            { id: 8, text: "Fehler sind kein Beweis gegen mich, sondern Schritte beim Lernen.", author: "Für das ganze Jahr" },
+            { id: 9, text: "Ich muss heute nicht alles schaffen, nur das Nächste.", author: "Für das ganze Jahr" },
+            { id: 10, text: "Das Glück liegt oft in den unscheinbaren Momenten dazwischen.", author: "Für das ganze Jahr" },
+            { id: 11, text: "Ich begegne mir selbst mit derselben Freundlichkeit wie einem guten Freund.", author: "Für das ganze Jahr" },
+            { id: 12, text: "Mut heißt nicht, keine Angst zu haben, sondern trotzdem loszugehen.", author: "Für das ganze Jahr" },
+            { id: 13, text: "Ich lasse los, was ich ohnehin nicht kontrollieren kann.", author: "Für das ganze Jahr" },
+            { id: 14, text: "Mein Wert hängt nicht von meiner Produktivität ab.", author: "Für das ganze Jahr" },
+            { id: 15, text: "Heute darf es auch mal leicht gehen.", author: "Für das ganze Jahr" },
+            { id: 16, text: "Ich nehme mir bewusst Zeit für eine kleine Pause.", author: "Für das ganze Jahr" },
+            { id: 17, text: "Wer langsam geht, kommt auch ans Ziel – nur entspannter.", author: "Für das ganze Jahr" },
+            { id: 18, text: "Ich bin stolz auf das, was ich bisher schon gemeistert habe.", author: "Für das ganze Jahr" },
+            { id: 19, text: "Es gibt immer etwas, wofür ich heute dankbar sein kann.", author: "Für das ganze Jahr" },
+            { id: 20, text: "Ich erlaube mir, Dinge nicht perfekt zu machen.", author: "Für das ganze Jahr" },
+            { id: 21, text: "Ruhe in mir ist stärker als die Hektik um mich herum.", author: "Für das ganze Jahr" },
+            { id: 22, text: "Ich vertraue meinem inneren Kompass.", author: "Für das ganze Jahr" },
+            { id: 23, text: "Ein Lächeln verändert nicht sofort die Welt, aber meinen Blick darauf.", author: "Für das ganze Jahr" },
+            { id: 24, text: "Ich darf Nein sagen, ohne ein schlechtes Gewissen zu haben.", author: "Für das ganze Jahr" },
+            { id: 25, text: "Auch kleine Fortschritte bringen mich voran.", author: "Für das ganze Jahr" },
+            { id: 26, text: "Ich schätze die Menschen, die mir guttun.", author: "Für das ganze Jahr" },
+            { id: 27, text: "Gedanken sind nur Gedanken, keine Befehle.", author: "Für das ganze Jahr" },
+            { id: 28, text: "Ich bin mutiger, als ich manchmal denke.", author: "Für das ganze Jahr" },
+            { id: 29, text: "Heute nehme ich mich selbst nicht zu ernst.", author: "Für das ganze Jahr" },
+            { id: 30, text: "Der beste Zeitpunkt für ein bisschen Gelassenheit ist jetzt.", author: "Für das ganze Jahr" },
+            { id: 31, text: "Ich darf stolz auf meine eigenen Grenzen sein.", author: "Für das ganze Jahr" },
+            { id: 32, text: "Jede Wolke zieht irgendwann weiter.", author: "Für das ganze Jahr" },
+            { id: 33, text: "Ich bin dankbar für meinen Körper und alles, was er täglich leistet.", author: "Für das ganze Jahr" },
+            { id: 34, text: "Ich wähle heute Freundlichkeit – mir und anderen gegenüber.", author: "Für das ganze Jahr" },
+            { id: 35, text: "Nicht jede Erwartung anderer ist meine Aufgabe.", author: "Für das ganze Jahr" },
+            { id: 36, text: "Ich darf neu anfangen, zu jeder Tageszeit.", author: "Für das ganze Jahr" },
+            { id: 37, text: "Schönheit begegnet mir, wenn ich langsamer werde.", author: "Für das ganze Jahr" },
+            { id: 38, text: "Ich habe schon ganz andere Tage gut überstanden.", author: "Für das ganze Jahr" },
+            { id: 39, text: "Gelassenheit beginnt dort, wo ich aufhöre, gegen den Moment zu kämpfen.", author: "Für das ganze Jahr" },
+            { id: 40, text: "Ich freue mich über die kleinen Freuden dieses Tages.", author: "Für das ganze Jahr" },
+            { id: 41, text: "Ich bin richtig, auch wenn ich noch auf dem Weg bin.", author: "Für das ganze Jahr" },
+            { id: 42, text: "Humor ist oft die beste Abkürzung aus dem Stress.", author: "Für das ganze Jahr" },
+            { id: 43, text: "Ich gebe heute mein Bestes – und das reicht.", author: "Für das ganze Jahr" },
+            { id: 44, text: "Dankbarkeit verwandelt das, was ich habe, in genug.", author: "Für das ganze Jahr" },
+            { id: 45, text: "Ich vertraue darauf, dass sich manches erst beim Gehen klärt.", author: "Für das ganze Jahr" },
+            { id: 46, text: "Ich darf mir Gutes tun, ohne es mir erst verdienen zu müssen.", author: "Für das ganze Jahr" },
+            { id: 47, text: "Ein ruhiger Geist findet klarere Wege.", author: "Für das ganze Jahr" },
+            { id: 48, text: "Ich bin offen für schöne Überraschungen heute.", author: "Für das ganze Jahr" },
+            { id: 49, text: "Mein Weg muss niemand anderem gefallen als mir.", author: "Für das ganze Jahr" },
+            { id: 50, text: "Auch Pausen sind Teil der Arbeit.", author: "Für das ganze Jahr" },
+            { id: 51, text: "Ich lasse den Perfektionismus heute vor der Tür.", author: "Für das ganze Jahr" },
+            { id: 52, text: "Ich bin dankbar für ein Dach über dem Kopf und ein warmes Getränk.", author: "Für das ganze Jahr" },
+            { id: 53, text: "Wenn ich nicht weiterweiß, darf ich um Hilfe bitten.", author: "Für das ganze Jahr" },
+            { id: 54, text: "Ich bin stärker als meine Zweifel.", author: "Für das ganze Jahr" },
+            { id: 55, text: "Heute suche ich nicht nach Fehlern, sondern nach Lichtblicken.", author: "Für das ganze Jahr" },
+            { id: 56, text: "Ich darf Dinge unfertig lassen und trotzdem ruhig schlafen.", author: "Für das ganze Jahr" },
+            { id: 57, text: "Jede Erfahrung macht mich ein Stück weiser.", author: "Für das ganze Jahr" },
+            { id: 58, text: "Ich nehme den Druck raus und bringe Leichtigkeit rein.", author: "Für das ganze Jahr" },
+            { id: 59, text: "Ich bin es wert, gut behandelt zu werden – auch von mir selbst.", author: "Für das ganze Jahr" },
+            { id: 60, text: "Der Tag gehört mir, nicht meinem Terminkalender.", author: "Für das ganze Jahr" },
+            { id: 61, text: "Ich vertraue dem Timing meines Lebens.", author: "Für das ganze Jahr" },
+            { id: 62, text: "Ein offenes Herz sieht mehr Schönes.", author: "Für das ganze Jahr" },
+            { id: 63, text: "Ich atme Hektik aus und Ruhe ein.", author: "Für das ganze Jahr" },
+            { id: 64, text: "Ich darf meine Meinung ändern, wenn ich dazulerne.", author: "Für das ganze Jahr" },
+            { id: 65, text: "Heute feiere ich auch die winzigen Erfolge.", author: "Für das ganze Jahr" },
+            { id: 66, text: "Nicht jeder Gedanke verdient meine volle Aufmerksamkeit.", author: "Für das ganze Jahr" },
+            { id: 67, text: "Ich stehe fest auf meinen eigenen Beinen.", author: "Für das ganze Jahr" },
+            { id: 68, text: "Dankbar zu sein macht den Alltag reicher.", author: "Für das ganze Jahr" },
+            { id: 69, text: "Es ist okay, heute einfach mal nur zu funktionieren.", author: "Für das ganze Jahr" },
+            { id: 70, text: "Ich begegne dem Unbekannten mit Neugier statt mit Sorge.", author: "Für das ganze Jahr" },
+            { id: 71, text: "Mein Frieden ist wichtiger als Recht zu haben.", author: "Für das ganze Jahr" },
+            { id: 72, text: "Ich mag an mir, dass ich immer wieder aufstehe.", author: "Für das ganze Jahr" },
+            { id: 73, text: "Heute nehme ich bewusst wahr, was mir Freude macht.", author: "Für das ganze Jahr" },
+            { id: 74, text: "Stress entsteht oft im Kopf – und dort kann ich ihn auch wieder lösen.", author: "Für das ganze Jahr" },
+            { id: 75, text: "Ich bin genau richtig für mein eigenes Leben.", author: "Für das ganze Jahr" },
+            { id: 76, text: "Wer loslässt, hat beide Hände frei für Neues.", author: "Für das ganze Jahr" },
+            { id: 77, text: "Ich darf stolz darauf sein, wie weit ich gekommen bin.", author: "Für das ganze Jahr" },
+            { id: 78, text: "Ein guter Tag beginnt mit einem freundlichen Gedanken.", author: "Für das ganze Jahr" },
+            { id: 79, text: "Ich muss nicht auf alles sofort eine Antwort haben.", author: "Für das ganze Jahr" },
+            { id: 80, text: "Ich danke mir selbst für meine Geduld.", author: "Für das ganze Jahr" },
+            { id: 81, text: "Leichtigkeit entsteht, wenn ich aufhöre, alles festzuhalten.", author: "Für das ganze Jahr" },
+            { id: 82, text: "Ich traue mir zu, gute Entscheidungen zu treffen.", author: "Für das ganze Jahr" },
+            { id: 83, text: "Auch an grauen Tagen gibt es helle Momente.", author: "Für das ganze Jahr" },
+            { id: 84, text: "Ich bin mehr als meine Sorgen.", author: "Für das ganze Jahr" },
+            { id: 85, text: "Heute darf es unkompliziert sein.", author: "Für das ganze Jahr" },
+            { id: 86, text: "Ich schätze die Ruhe, die ich mir selbst schenke.", author: "Für das ganze Jahr" },
+            { id: 87, text: "Mut wächst immer dann, wenn ich ihn benutze.", author: "Für das ganze Jahr" },
+            { id: 88, text: "Ich vergleiche meinen Alltag nicht mit den Highlights anderer.", author: "Für das ganze Jahr" },
+            { id: 89, text: "Ich bin dankbar für gute Gespräche und ehrliches Lachen.", author: "Für das ganze Jahr" },
+            { id: 90, text: "Alles hat seine Zeit – auch das Durchatmen.", author: "Für das ganze Jahr" },
+            { id: 91, text: "Ich behandle meine Fehler als Wegweiser, nicht als Urteil.", author: "Für das ganze Jahr" },
+            { id: 92, text: "Heute richte ich meinen Fokus auf das Machbare.", author: "Für das ganze Jahr" },
+            { id: 93, text: "Ich darf mich über mich selbst freuen.", author: "Für das ganze Jahr" },
+            { id: 94, text: "Gelassenheit ist eine Entscheidung, die ich immer wieder treffen kann.", author: "Für das ganze Jahr" },
+            { id: 95, text: "Ich bin umgeben von kleinen Dingen, die das Leben schön machen.", author: "Für das ganze Jahr" },
+            { id: 96, text: "Ich vertraue meiner Intuition.", author: "Für das ganze Jahr" },
+            { id: 97, text: "Wenn es schwer wird, mache ich einen Schritt nach dem anderen.", author: "Für das ganze Jahr" },
+            { id: 98, text: "Ich bin dankbar für die Lektionen der Vergangenheit.", author: "Für das ganze Jahr" },
+            { id: 99, text: "Heute lasse ich fünf gerade sein.", author: "Für das ganze Jahr" },
+            { id: 100, text: "Ich verdiene Ruhe, Freude und Respekt.", author: "Für das ganze Jahr" },
+            { id: 101, text: "Das Gras wächst nicht schneller, wenn man daran zieht.", author: "Für das ganze Jahr" },
+            { id: 102, text: "Ich bin mutig genug, meinen eigenen Weg zu gehen.", author: "Für das ganze Jahr" },
+            { id: 103, text: "Ich sehe heute das Gute in mir und in diesem Tag.", author: "Für das ganze Jahr" },
+            { id: 104, text: "Ich darf Aufgaben abgeben oder verschieben.", author: "Für das ganze Jahr" },
+            { id: 105, text: "Ein klarer Kopf braucht ab und zu Stille.", author: "Für das ganze Jahr" },
+            { id: 106, text: "Ich bin dankbar für die Freiheit, heute neu zu wählen.", author: "Für das ganze Jahr" },
+            { id: 107, text: "Selbstliebe heißt auch, sich selbst nichts vorzumachen und trotzdem lieb zu bleiben.", author: "Für das ganze Jahr" },
+            { id: 108, text: "Nicht alles muss heute gelöst werden.", author: "Für das ganze Jahr" },
+            { id: 109, text: "Ich freue mich auf das, was noch vor mir liegt.", author: "Für das ganze Jahr" },
+            { id: 110, text: "Ich bin ruhig, geerdet und bei mir.", author: "Für das ganze Jahr" },
+            { id: 111, text: "Auch Umwege gehören zur Landschaft.", author: "Für das ganze Jahr" },
+            { id: 112, text: "Ich traue mich, sichtbar zu sein.", author: "Für das ganze Jahr" },
+            { id: 113, text: "Heute gönne ich mir bewusst etwas Schönes.", author: "Für das ganze Jahr" },
+            { id: 114, text: "Ich lasse Erwartungen los und nehme den Tag, wie er kommt.", author: "Für das ganze Jahr" },
+            { id: 115, text: "Mein Körper verdient Fürsorge statt Kritik.", author: "Für das ganze Jahr" },
+            { id: 116, text: "Dankbarkeit öffnet den Blick für die Fülle im Kleinen.", author: "Für das ganze Jahr" },
+            { id: 117, text: "Ich bin der Ruhe näher, als ich denke.", author: "Für das ganze Jahr" },
+            { id: 118, text: "Ich darf stolz auf meine Sanftheit und meine Stärke sein.", author: "Für das ganze Jahr" },
+            { id: 119, text: "Heute mache ich mir das Leben ein bisschen leichter.", author: "Für das ganze Jahr" },
+            { id: 120, text: "Manchmal ist Nichtstun die klügste Handlung.", author: "Für das ganze Jahr" },
+            { id: 121, text: "Ich glaube an meine Fähigkeiten.", author: "Für das ganze Jahr" },
+            { id: 122, text: "Ich nehme mir Zeit, die Schönheit um mich herum zu bemerken.", author: "Für das ganze Jahr" },
+            { id: 123, text: "Ich bin nicht verantwortlich für die Laune anderer Menschen.", author: "Für das ganze Jahr" },
+            { id: 124, text: "Jeder neue Atemzug ist eine Einladung zur Ruhe.", author: "Für das ganze Jahr" },
+            { id: 125, text: "Ich bin dankbar für Momente, in denen ich einfach ich sein kann.", author: "Für das ganze Jahr" },
+            { id: 126, text: "Ich darf wachsen, ohne mich zu hetzen.", author: "Für das ganze Jahr" },
+            { id: 127, text: "Mut beginnt oft mit einem leisen „Ich probiere es“.", author: "Für das ganze Jahr" },
+            { id: 128, text: "Heute zähle ich meine Lichtblicke statt meiner Sorgen.", author: "Für das ganze Jahr" },
+            { id: 129, text: "Ich bin in Sicherheit, hier und jetzt.", author: "Für das ganze Jahr" },
+            { id: 130, text: "Wer über sich selbst lachen kann, hat schon halb gewonnen.", author: "Für das ganze Jahr" },
+            { id: 131, text: "Ich schätze meinen eigenen Wert, auch wenn niemand klatscht.", author: "Für das ganze Jahr" },
+            { id: 132, text: "Ich lasse Vergangenes ruhen und bin im Heute da.", author: "Für das ganze Jahr" },
+            { id: 133, text: "Es ist ein Zeichen von Stärke, Pausen zu machen.", author: "Für das ganze Jahr" },
+            { id: 134, text: "Ich bin dankbar für alles, was mich zum Lächeln bringt.", author: "Für das ganze Jahr" },
+            { id: 135, text: "Ich darf neugierig auf meine eigene Zukunft sein.", author: "Für das ganze Jahr" },
+            { id: 136, text: "Gelassenheit heißt nicht Gleichgültigkeit, sondern Klarheit.", author: "Für das ganze Jahr" },
+            { id: 137, text: "Ich stehe zu mir und meinen Bedürfnissen.", author: "Für das ganze Jahr" },
+            { id: 138, text: "Heute suche ich das Einfache.", author: "Für das ganze Jahr" },
+            { id: 139, text: "Ich kann mehr, als meine Angst mir einreden will.", author: "Für das ganze Jahr" },
+            { id: 140, text: "Der Moment ist oft viel friedlicher als meine Gedanken darüber.", author: "Für das ganze Jahr" },
+            { id: 141, text: "Ich bin dankbar für Menschen, bei denen ich mich nicht verstellen muss.", author: "Für das ganze Jahr" },
+            { id: 142, text: "Ich gebe mir die Erlaubnis, langsam zu machen.", author: "Für das ganze Jahr" },
+            { id: 143, text: "Schönheit steckt oft in Dingen, an denen man sonst vorbeiläuft.", author: "Für das ganze Jahr" },
+            { id: 144, text: "Ich bin auf meiner eigenen Seite.", author: "Für das ganze Jahr" },
+            { id: 145, text: "Nicht jedes Problem ist mein Problem.", author: "Für das ganze Jahr" },
+            { id: 146, text: "Ich vertraue darauf, dass sich neue Türen öffnen.", author: "Für das ganze Jahr" },
+            { id: 147, text: "Heute atme ich bewusst tief durch, bevor ich reagiere.", author: "Für das ganze Jahr" },
+            { id: 148, text: "Ich bin dankbar für meine Gesundheit und meine Kraft.", author: "Für das ganze Jahr" },
+            { id: 149, text: "Lockerheit kommt, wenn ich aufhöre, alles zu bewerten.", author: "Für das ganze Jahr" },
+            { id: 150, text: "Ich bin genug – heute, morgen und an schwierigen Tagen.", author: "Für das ganze Jahr" },
+            { id: 151, text: "Auch ein kleiner Schritt ist Bewegung.", author: "Für das ganze Jahr" },
+            { id: 152, text: "Ich begegne diesem Tag mit Offenheit und Mut.", author: "Für das ganze Jahr" },
+            { id: 153, text: "Ich darf stolz darauf sein, wie ich mit Herausforderungen umgehe.", author: "Für das ganze Jahr" },
+            { id: 154, text: "Heute nehme ich das Schöne ganz bewusst in mich auf.", author: "Für das ganze Jahr" },
+            { id: 155, text: "Ich lasse die Eile der anderen nicht zu meiner Eile werden.", author: "Für das ganze Jahr" },
+            { id: 156, text: "Ich bin dankbar für die Ruhe nach einem langen Tag.", author: "Für das ganze Jahr" },
+            { id: 157, text: "Mein Wert ist unverhandelbar.", author: "Für das ganze Jahr" },
+            { id: 158, text: "Manchmal reicht es, einfach dranzubleiben.", author: "Für das ganze Jahr" },
+            { id: 159, text: "Ich gönne meinem Kopf heute eine Pause vom Grübeln.", author: "Für das ganze Jahr" },
+            { id: 160, text: "Ich traue mir zu, Neues zu lernen.", author: "Für das ganze Jahr" },
+            { id: 161, text: "Ein freundlicher Blick auf mich selbst verändert den ganzen Tag.", author: "Für das ganze Jahr" },
+            { id: 162, text: "Ich freue mich über das, was schon da ist.", author: "Für das ganze Jahr" },
+            { id: 163, text: "Nicht alles, was laut ist, hat recht.", author: "Für das ganze Jahr" },
+            { id: 164, text: "Ich bin bereit für gute Erfahrungen.", author: "Für das ganze Jahr" },
+            { id: 165, text: "Heute darf es unperfekt und trotzdem wunderbar sein.", author: "Für das ganze Jahr" },
+            { id: 166, text: "Ich bin dankbar für Musik, Natur und kleine Auszeiten.", author: "Für das ganze Jahr" },
+            { id: 167, text: "Ich halte inne, bevor ich mich stressen lasse.", author: "Für das ganze Jahr" },
+            { id: 168, text: "Ich vertraue meiner eigenen Stimme.", author: "Für das ganze Jahr" },
+            { id: 169, text: "Das Leben muss nicht durchgeplant sein, um gut zu werden.", author: "Für das ganze Jahr" },
+            { id: 170, text: "Ich bin liebevoll mit mir, gerade wenn es mal hakt.", author: "Für das ganze Jahr" },
+            { id: 171, text: "Heute richte ich meine Aufmerksamkeit auf das, was mir Energie gibt.", author: "Für das ganze Jahr" },
+            { id: 172, text: "Gelassenheit wächst mit jedem Mal, in dem ich loslasse.", author: "Für das ganze Jahr" },
+            { id: 173, text: "Ich bin mutig, auch wenn meine Knie mal weich sind.", author: "Für das ganze Jahr" },
+            { id: 174, text: "Ich bin dankbar für jede helfende Hand auf meinem Weg.", author: "Für das ganze Jahr" },
+            { id: 175, text: "Ich muss heute niemandem etwas beweisen.", author: "Für das ganze Jahr" },
+            { id: 176, text: "Ein Spaziergang, ein tiefer Atemzug, ein neuer Blick.", author: "Für das ganze Jahr" },
+            { id: 177, text: "Ich bin stolz auf meine Ehrlichkeit mir selbst gegenüber.", author: "Für das ganze Jahr" },
+            { id: 178, text: "Es gibt immer einen nächsten guten Schritt.", author: "Für das ganze Jahr" },
+            { id: 179, text: "Heute lasse ich Raum für Spontaneität.", author: "Für das ganze Jahr" },
+            { id: 180, text: "Ich schätze die kleinen Wunder des Alltags.", author: "Für das ganze Jahr" },
+            { id: 181, text: "Ruhe ist keine Zeitverschwendung, sondern Kraftquelle.", author: "Für das ganze Jahr" },
+            { id: 182, text: "Ich bin fähig, meinen eigenen Weg zu gestalten.", author: "Für das ganze Jahr" },
+            { id: 183, text: "Ich vergebe mir, was ich früher nicht besser wusste.", author: "Für das ganze Jahr" },
+            { id: 184, text: "Dankbarkeit macht das Herz weit.", author: "Für das ganze Jahr" },
+            { id: 185, text: "Ich nehme Situationen an, wie sie sind, und mache das Beste daraus.", author: "Für das ganze Jahr" },
+            { id: 186, text: "Heute darf ich Dinge mit Humor nehmen.", author: "Für das ganze Jahr" },
+            { id: 187, text: "Ich bin wertvoll, ohne etwas leisten zu müssen.", author: "Für das ganze Jahr" },
+            { id: 188, text: "Nicht jede Welle muss ich reiten – manche darf ich vorbeiziehen lassen.", author: "Für das ganze Jahr" },
+            { id: 189, text: "Ich vertraue auf meine innere Stärke.", author: "Für das ganze Jahr" },
+            { id: 190, text: "Heute achte ich auf die freundlichen Gesten um mich herum.", author: "Für das ganze Jahr" },
+            { id: 191, text: "Ich darf mir selbst vertrauen.", author: "Für das ganze Jahr" },
+            { id: 192, text: "Weniger Müssen, mehr Dürfen.", author: "Für das ganze Jahr" },
+            { id: 193, text: "Ich bin dankbar für den Frieden in diesem Augenblick.", author: "Für das ganze Jahr" },
+            { id: 194, text: "Ich wachse an meinen Aufgaben, ohne an ihnen zu zerbrechen.", author: "Für das ganze Jahr" },
+            { id: 195, text: "Heute lasse ich mein Herz leichter werden.", author: "Für das ganze Jahr" },
+            { id: 196, text: "Selbstfürsorge ist kein Egoismus, sondern Grundlage.", author: "Für das ganze Jahr" },
+            { id: 197, text: "Ich bin genau hier richtig.", author: "Für das ganze Jahr" },
+            { id: 198, text: "Ein ruhiger Ton beginnt in mir.", author: "Für das ganze Jahr" },
+            { id: 199, text: "Ich sehe heute die Chancen statt der Hindernisse.", author: "Für das ganze Jahr" },
+            { id: 200, text: "Ich bin dankbar für alles, was mir Freude bereitet.", author: "Für das ganze Jahr" },
+            { id: 201, text: "Ich darf mich ausruhen, bevor ich erschöpft bin.", author: "Für das ganze Jahr" },
+            { id: 202, text: "Mut heißt auch, zu seinen eigenen Wünschen zu stehen.", author: "Für das ganze Jahr" },
+            { id: 203, text: "Heute gebe ich mir selbst Rückhalt.", author: "Für das ganze Jahr" },
+            { id: 204, text: "Nicht alles braucht sofort eine Lösung.", author: "Für das ganze Jahr" },
+            { id: 205, text: "Ich freue mich an den Farben, Geräuschen und Momenten dieses Tages.", author: "Für das ganze Jahr" },
+            { id: 206, text: "Ich bin gelassen, weil ich weiß, dass ich mich auf mich verlassen kann.", author: "Für das ganze Jahr" },
+            { id: 207, text: "Ich bin dankbar für neue Perspektiven.", author: "Für das ganze Jahr" },
+            { id: 208, text: "Heute lasse ich den Vergleich mit anderen komplett sein.", author: "Für das ganze Jahr" },
+            { id: 209, text: "Meine Gedanken dürfen ruhig werden.", author: "Für das ganze Jahr" },
+            { id: 210, text: "Ich habe das Recht auf einen entspannten Tag.", author: "Für das ganze Jahr" },
+            { id: 211, text: "Kleine Schritte führen zu großen Veränderungen.", author: "Für das ganze Jahr" },
+            { id: 212, text: "Ich mag den Menschen, der ich bin und der ich werde.", author: "Für das ganze Jahr" },
+            { id: 213, text: "Heute halte ich Ausschau nach Gründen zum Lächeln.", author: "Für das ganze Jahr" },
+            { id: 214, text: "Ich kann Situationen beeinflussen, indem ich meine Haltung wähle.", author: "Für das ganze Jahr" },
+            { id: 215, text: "Ich bin dankbar für die Stille, in der ich mich wiederfinde.", author: "Für das ganze Jahr" },
+            { id: 216, text: "Ich darf Fehler machen und mich trotzdem mögen.", author: "Für das ganze Jahr" },
+            { id: 217, text: "Leichtigkeit ist erlaubt, auch wenn noch Aufgaben warten.", author: "Für das ganze Jahr" },
+            { id: 218, text: "Ich vertraue darauf, dass alles seinen Platz findet.", author: "Für das ganze Jahr" },
+            { id: 219, text: "Heute spreche ich innerlich freundlich mit mir.", author: "Für das ganze Jahr" },
+            { id: 220, text: "Wer im Moment ankommt, verliert die Angst vor dem Morgen.", author: "Für das ganze Jahr" },
+            { id: 221, text: "Ich bin stark, klar und handlungsfähig.", author: "Für das ganze Jahr" },
+            { id: 222, text: "Ich bin dankbar für jede Erfahrung, die mich weitergebracht hat.", author: "Für das ganze Jahr" },
+            { id: 223, text: "Ich lasse Perfektion los und wähle Lebendigkeit.", author: "Für das ganze Jahr" },
+            { id: 224, text: "Heute nehme ich mir Zeit für das, was mir wirklich am Herzen liegt.", author: "Für das ganze Jahr" },
+            { id: 225, text: "Ich darf Grenzen setzen, um mich zu schützen.", author: "Für das ganze Jahr" },
+            { id: 226, text: "Es ist schon so viel Gutes in meinem Leben.", author: "Für das ganze Jahr" },
+            { id: 227, text: "Ich begegne Stress mit Ruhe und Übersicht.", author: "Für das ganze Jahr" },
+            { id: 228, text: "Ich glaube an meinen eigenen Weg.", author: "Für das ganze Jahr" },
+            { id: 229, text: "Heute darf ich einfach mal genießen, was da ist.", author: "Für das ganze Jahr" },
+            { id: 230, text: "Ein freier Kopf entsteht, wenn ich nicht alles gleichzeitig denken will.", author: "Für das ganze Jahr" },
+            { id: 231, text: "Ich bin dankbar für meine Kreativität und meine Ideen.", author: "Für das ganze Jahr" },
+            { id: 232, text: "Ich behandle mich selbst mit Respekt und Wärme.", author: "Für das ganze Jahr" },
+            { id: 233, text: "Mut ist oft leise und unspektakulär.", author: "Für das ganze Jahr" },
+            { id: 234, text: "Heute konzentriere ich mich auf einen Schritt nach dem anderen.", author: "Für das ganze Jahr" },
+            { id: 235, text: "Ich bin mehr als meine To-do-Liste.", author: "Für das ganze Jahr" },
+            { id: 236, text: "Das Schöne übersieht man nur, wenn man zu schnell rennt.", author: "Für das ganze Jahr" },
+            { id: 237, text: "Ich darf darauf vertrauen, dass es gut wird.", author: "Für das ganze Jahr" },
+            { id: 238, text: "Ich bin dankbar für die kleinen Inseln der Ruhe im Alltag.", author: "Für das ganze Jahr" },
+            { id: 239, text: "Ich lasse Sorgen los, die noch gar nicht eingetreten sind.", author: "Für das ganze Jahr" },
+            { id: 240, text: "Ich stehe zu meinen Stärken und akzeptiere meine Schwächen.", author: "Für das ganze Jahr" },
+            { id: 241, text: "Heute wähle ich Gelassenheit statt Hektik.", author: "Für das ganze Jahr" },
+            { id: 242, text: "Ich habe alles in mir, was ich für diesen Tag brauche.", author: "Für das ganze Jahr" },
+            { id: 243, text: "Ein freundliches Wort – auch an mich selbst – wirkt Wunder.", author: "Für das ganze Jahr" },
+            { id: 244, text: "Ich bin dankbar für die Möglichkeiten, die heute vor mir liegen.", author: "Für das ganze Jahr" },
+            { id: 245, text: "Ich darf Dinge lockerer sehen.", author: "Für das ganze Jahr" },
+            { id: 246, text: "Mein Leben muss nicht fehlerfrei sein, um wertvoll zu sein.", author: "Für das ganze Jahr" },
+            { id: 247, text: "Heute nehme ich bewusst wahr, wie viel schon gelingt.", author: "Für das ganze Jahr" },
+            { id: 248, text: "Ruhe ist meine Superkraft im Trubel.", author: "Für das ganze Jahr" },
+            { id: 249, text: "Ich traue mich, neue Wege auszuprobieren.", author: "Für das ganze Jahr" },
+            { id: 250, text: "Ich bin dankbar für mein Zuhause und meine Rückzugsorte.", author: "Für das ganze Jahr" },
+            { id: 251, text: "Ich darf mir selbst Zeit zum Wachsen geben.", author: "Für das ganze Jahr" },
+            { id: 252, text: "Nicht jeder Tag muss außergewöhnlich sein, um gut zu sein.", author: "Für das ganze Jahr" },
+            { id: 253, text: "Ich bin ruhig, zuversichtlich und im Gleichgewicht.", author: "Für das ganze Jahr" },
+            { id: 254, text: "Ich schätze meine eigenen Ideen und Erfahrungen.", author: "Für das ganze Jahr" },
+            { id: 255, text: "Heute lasse ich alles weg, was unnötig schwer ist.", author: "Für das ganze Jahr" },
+            { id: 256, text: "Dankbarkeit richtet den Scheinwerfer auf das Gute.", author: "Für das ganze Jahr" },
+            { id: 257, text: "Ich bin mutig genug, Nein zu sagen, wenn mein Inneres Nein meint.", author: "Für das ganze Jahr" },
+            { id: 258, text: "Ich darf mich über meine eigenen Fortschritte freuen.", author: "Für das ganze Jahr" },
+            { id: 259, text: "Der gegenwärtige Moment ist oft viel freundlicher als erwartet.", author: "Für das ganze Jahr" },
+            { id: 260, text: "Ich vertraue meinem Gefühl für das Richtige.", author: "Für das ganze Jahr" },
+            { id: 261, text: "Heute gönne ich mir Gelassenheit, auch wenn viel los ist.", author: "Für das ganze Jahr" },
+            { id: 262, text: "Ich bin liebenswert, genau so, wie ich bin.", author: "Für das ganze Jahr" },
+            { id: 263, text: "Ich sehe heute die kleinen Kostbarkeiten des Lebens.", author: "Für das ganze Jahr" },
+            { id: 264, text: "Stress vergeht schneller, wenn ich ihm nicht noch Nahrung gebe.", author: "Für das ganze Jahr" },
+            { id: 265, text: "Ich bin stolz darauf, wie oft ich schon Mut bewiesen habe.", author: "Für das ganze Jahr" },
+            { id: 266, text: "Ich bin dankbar für den Atem, der mich trägt.", author: "Für das ganze Jahr" },
+            { id: 267, text: "Heute darf ich mir das Leben einfach machen.", author: "Für das ganze Jahr" },
+            { id: 268, text: "Wer sich selbst annimmt, hat einen treuen Verbündeten.", author: "Für das ganze Jahr" },
+            { id: 269, text: "Ich lasse das Morgen morgen sein und lebe heute.", author: "Für das ganze Jahr" },
+            { id: 270, text: "Ich bin ruhig und klar, auch wenn um mich herum Bewegung ist.", author: "Für das ganze Jahr" },
+            { id: 271, text: "Heute suche ich aktiv nach etwas, das mich erfreut.", author: "Für das ganze Jahr" },
+            { id: 272, text: "Ich darf mir selbst verzeihen und weitergehen.", author: "Für das ganze Jahr" },
+            { id: 273, text: "Mein Tempo ist genau richtig für mich.", author: "Für das ganze Jahr" },
+            { id: 274, text: "Ich bin dankbar für alle Menschen, die mein Leben bereichern.", author: "Für das ganze Jahr" },
+            { id: 275, text: "Mut beginnt dort, wo ich mir selbst vertraue.", author: "Für das ganze Jahr" },
+            { id: 276, text: "Heute nehme ich die Dinge mit einer Prise Humor.", author: "Für das ganze Jahr" },
+            { id: 277, text: "Ich bin nicht meine Fehler, ich bin der Mensch, der daraus lernt.", author: "Für das ganze Jahr" },
+            { id: 278, text: "Stille tut meiner Seele gut.", author: "Für das ganze Jahr" },
+            { id: 279, text: "Ich vertraue darauf, dass ich zur richtigen Zeit das Richtige erkenne.", author: "Für das ganze Jahr" },
+            { id: 280, text: "Ich bin dankbar für die vielen kleinen Geschenke dieses Tages.", author: "Für das ganze Jahr" },
+            { id: 281, text: "Ich darf loslassen, was mir Kraft raubt.", author: "Für das ganze Jahr" },
+            { id: 282, text: "Ich bin gut vorbereitet auf das, was kommt.", author: "Für das ganze Jahr" },
+            { id: 283, text: "Heute richte ich meinen Blick auf Schönheit, Wärme und Freundlichkeit.", author: "Für das ganze Jahr" },
+            { id: 284, text: "Gelassenheit heißt, nicht auf jede Provokation einzusteigen.", author: "Für das ganze Jahr" },
+            { id: 285, text: "Ich bin mir selbst ein guter Freund.", author: "Für das ganze Jahr" },
+            { id: 286, text: "Es ist okay, nicht alles im Griff zu haben.", author: "Für das ganze Jahr" },
+            { id: 287, text: "Ich bin dankbar für meine Belastbarkeit und meine Sanftheit.", author: "Für das ganze Jahr" },
+            { id: 288, text: "Heute erlaube ich mir, einfach zufrieden zu sein.", author: "Für das ganze Jahr" },
+            { id: 289, text: "Ein Schritt raus aus der Eile ist ein Schritt rein ins Leben.", author: "Für das ganze Jahr" },
+            { id: 290, text: "Ich glaube an meine innere Kraft.", author: "Für das ganze Jahr" },
+            { id: 291, text: "Ich schätze die kleinen Momente der Verbundenheit.", author: "Für das ganze Jahr" },
+            { id: 292, text: "Ich darf Dinge auch mal liegen lassen.", author: "Für das ganze Jahr" },
+            { id: 293, text: "Heute begegne ich dem Tag mit einem weiten Herzen.", author: "Für das ganze Jahr" },
+            { id: 294, text: "Mein Selbstwert ist stabil, unabhängig vom Außen.", author: "Für das ganze Jahr" },
+            { id: 295, text: "Ich bin dankbar für alles, was heute leicht von der Hand geht.", author: "Für das ganze Jahr" },
+            { id: 296, text: "Wer mit sich im Reinen ist, braucht weniger Bestätigung.", author: "Für das ganze Jahr" },
+            { id: 297, text: "Ich atme durch und finde meine Mitte wieder.", author: "Für das ganze Jahr" },
+            { id: 298, text: "Ich traue mich, für mich einzustehen.", author: "Für das ganze Jahr" },
+            { id: 299, text: "Heute nehme ich das Gute ganz bewusst wahr.", author: "Für das ganze Jahr" },
+            { id: 300, text: "Nicht jede Aufgabe verlangt Höchstleistung – manchmal reicht „gut genug“.", author: "Für das ganze Jahr" },
+            { id: 301, text: "Ich bin dankbar für meine Neugier aufs Leben.", author: "Für das ganze Jahr" },
+            { id: 302, text: "Ich begegne mir selbst mit Geduld und Nachsicht.", author: "Für das ganze Jahr" },
+            { id: 303, text: "Leichtigkeit entsteht, wenn ich aufhöre, alles zu zerdenken.", author: "Für das ganze Jahr" },
+            { id: 304, text: "Ich habe schon viele Stürme überstanden und werde auch diesen meistern.", author: "Für das ganze Jahr" },
+            { id: 305, text: "Heute freue ich mich über das Einfache und Echte.", author: "Für das ganze Jahr" },
+            { id: 306, text: "Ich bin ruhig, fokussiert und entspannt.", author: "Für das ganze Jahr" },
+            { id: 307, text: "Ich verdiene Glück, Ruhe und Zufriedenheit.", author: "Für das ganze Jahr" },
+            { id: 308, text: "Dankbarkeit verwandelt Alltag in Lebensfreude.", author: "Für das ganze Jahr" },
+            { id: 309, text: "Ich darf meine Energie für das bewahren, was mir wichtig ist.", author: "Für das ganze Jahr" },
+            { id: 310, text: "Mut heißt auch, verletzlich zu sein und trotzdem offen zu bleiben.", author: "Für das ganze Jahr" },
+            { id: 311, text: "Heute lasse ich mich nicht von Kleinigkeiten aus der Bahn werfen.", author: "Für das ganze Jahr" },
+            { id: 312, text: "Ich bin stolz auf meinen Weg mit allen Höhen und Tiefen.", author: "Für das ganze Jahr" },
+            { id: 313, text: "Das Leben hält auch heute schöne Augenblicke für mich bereit.", author: "Für das ganze Jahr" },
+            { id: 314, text: "Ich darf mir Ruhe schenken, wann immer ich sie brauche.", author: "Für das ganze Jahr" },
+            { id: 315, text: "Ich vertraue meinen Entscheidungen.", author: "Für das ganze Jahr" },
+            { id: 316, text: "Ich bin dankbar für die Kraft, jeden Tag neu zu gestalten.", author: "Für das ganze Jahr" },
+            { id: 317, text: "Weniger Ernst, mehr Freude am Ausprobieren.", author: "Für das ganze Jahr" },
+            { id: 318, text: "Ich nehme mich selbst liebevoll an die Hand.", author: "Für das ganze Jahr" },
+            { id: 319, text: "Heute zählt nicht die Geschwindigkeit, sondern das gute Gefühl.", author: "Für das ganze Jahr" },
+            { id: 320, text: "Ein ruhiger Geist sieht mehr Lösungen.", author: "Für das ganze Jahr" },
+            { id: 321, text: "Ich bin mutig, klar und bei mir.", author: "Für das ganze Jahr" },
+            { id: 322, text: "Ich bin dankbar für gute Erinnerungen und schöne Aussichten.", author: "Für das ganze Jahr" },
+            { id: 323, text: "Ich darf Erwartungen enttäuschen, um mir selbst treu zu bleiben.", author: "Für das ganze Jahr" },
+            { id: 324, text: "Heute schaue ich mit staunenden Augen auf die Welt.", author: "Für das ganze Jahr" },
+            { id: 325, text: "Alles, was ich brauche, trage ich bereits in mir.", author: "Für das ganze Jahr" },
+            { id: 326, text: "Ich lasse Spannung aus Schultern, Kiefer und Gedanken weichen.", author: "Für das ganze Jahr" },
+            { id: 327, text: "Ich bin wertvoll – einfach, weil ich da bin.", author: "Für das ganze Jahr" },
+            { id: 328, text: "Dankbarkeit ist der kürzeste Weg zu mehr Zufriedenheit.", author: "Für das ganze Jahr" },
+            { id: 329, text: "Ich darf heute auch mal nichts Besonderes leisten.", author: "Für das ganze Jahr" },
+            { id: 330, text: "Mein Mut ist größer als meine Unsicherheit.", author: "Für das ganze Jahr" },
+            { id: 331, text: "Heute nehme ich mir Zeit für einen bewussten Genussmoment.", author: "Für das ganze Jahr" },
+            { id: 332, text: "Gelassenheit ist die Kunst, sich nicht selbst im Weg zu stehen.", author: "Für das ganze Jahr" },
+            { id: 333, text: "Ich stehe freundlich und fest zu mir.", author: "Für das ganze Jahr" },
+            { id: 334, text: "Ich bin dankbar für die Ruhe im eigenen Tempo.", author: "Für das ganze Jahr" },
+            { id: 335, text: "Nicht alles muss Sinn ergeben, um mir ein Lächeln zu schenken.", author: "Für das ganze Jahr" },
+            { id: 336, text: "Ich vertraue darauf, dass sich alles fügt.", author: "Für das ganze Jahr" },
+            { id: 337, text: "Heute bin ich nachsichtig mit mir und anderen.", author: "Für das ganze Jahr" },
+            { id: 338, text: "Mein Leben darf sich gut anfühlen.", author: "Für das ganze Jahr" },
+            { id: 339, text: "Ich sehe heute die vielen kleinen Gründe zur Freude.", author: "Für das ganze Jahr" },
+            { id: 340, text: "Ich bin stärker, ruhiger und freier, als ich manchmal glaube.", author: "Für das ganze Jahr" },
+            { id: 341, text: "Ich bin dankbar für jeden Tag, an dem ich dazulernen darf.", author: "Für das ganze Jahr" },
+            { id: 342, text: "Lockerheit heißt, das Leben nicht zu verkrampft festzuhalten.", author: "Für das ganze Jahr" },
+            { id: 343, text: "Ich bin es mir wert, gut für mich zu sorgen.", author: "Für das ganze Jahr" },
+            { id: 344, text: "Heute lasse ich den Stress draußen und die Ruhe rein.", author: "Für das ganze Jahr" },
+            { id: 345, text: "Wer dankbar ist, findet überall kleine Schätze.", author: "Für das ganze Jahr" },
+            { id: 346, text: "Ich traue mir zu, meinen eigenen Maßstab zu setzen.", author: "Für das ganze Jahr" },
+            { id: 347, text: "Auch ein ruhiger Tag ist ein erfüllter Tag.", author: "Für das ganze Jahr" },
+            { id: 348, text: "Ich bin stolz auf mein Herz und meine Widerstandskraft.", author: "Für das ganze Jahr" },
+            { id: 349, text: "Heute halte ich fest, was mir guttut, und lasse los, was belastet.", author: "Für das ganze Jahr" },
+            { id: 350, text: "Ich bin im Frieden mit dem, was ist.", author: "Für das ganze Jahr" },
+            { id: 351, text: "Meine Zukunft darf hell und freundlich sein.", author: "Für das ganze Jahr" },
+            { id: 352, text: "Ich bin dankbar für das Lachen, das alles leichter macht.", author: "Für das ganze Jahr" },
+            { id: 353, text: "Ich begegne Herausforderungen mit kühlem Kopf und warmem Herzen.", author: "Für das ganze Jahr" },
+            { id: 354, text: "Ich bin genug, ohne mich verbiegen zu müssen.", author: "Für das ganze Jahr" },
+            { id: 355, text: "Heute bemerke ich das Schöne im Gewöhnlichen.", author: "Für das ganze Jahr" },
+            { id: 356, text: "Ich darf aufatmen – ich muss nicht alles allein tragen.", author: "Für das ganze Jahr" },
+            { id: 357, text: "Mut und Gelassenheit ergänzen sich wunderbar.", author: "Für das ganze Jahr" },
+            { id: 358, text: "Ich bin dankbar für meinen bisherigen Weg.", author: "Für das ganze Jahr" },
+            { id: 359, text: "Heute wähle ich Leichtigkeit statt Schwere.", author: "Für das ganze Jahr" },
+            { id: 360, text: "Ich liebe und akzeptiere mich, genau in diesem Moment.", author: "Für das ganze Jahr" },
+            { id: 361, text: "Ein kleiner Lichtblick reicht, um den ganzen Tag heller zu machen.", author: "Für das ganze Jahr" },
+            { id: 362, text: "Ich vertraue dem Leben und meiner eigenen Kraft.", author: "Für das ganze Jahr" },
+            { id: 363, text: "Ich bin dankbar für alles, was dieses Jahr mir geschenkt hat.", author: "Für das ganze Jahr" },
+            { id: 364, text: "Ich lasse das Alte in Frieden los und öffne mich für Neues.", author: "Für das ganze Jahr" },
+            { id: 365, text: "Ich gehe mit Ruhe, Mut und Dankbarkeit weiter.", author: "Für das ganze Jahr" },
+            { id: 366, text: "Jeder Tag – auch ein extra Tag – ist eine neue Chance für Freude und Gelassenheit.", author: "Für das ganze Jahr" },
+            { id: 367, text: "Ich erledige heute eine Aufgabe nach der anderen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 368, text: "Nicht jede E-Mail ist sofort ein Notfall.", author: "Arbeit & Zusammenarbeit" },
+            { id: 369, text: "Zuhören löst oft mehr als das schnellste Gegenargument.", author: "Arbeit & Zusammenarbeit" },
+            { id: 370, text: "Meine Meinung und meine Erfahrung sind ein wertvoller Beitrag.", author: "Arbeit & Zusammenarbeit" },
+            { id: 371, text: "Ich darf mir Zeit nehmen, bevor ich antworte oder entscheide.", author: "Arbeit & Zusammenarbeit" },
+            { id: 372, text: "Freundlichkeit verändert das ganze Gesprächsklima.", author: "Arbeit & Zusammenarbeit" },
+            { id: 373, text: "Ich lasse mich von der Hektik um mich herum nicht anstecken.", author: "Arbeit & Zusammenarbeit" },
+            { id: 374, text: "Auch im Team darf ich klar und freundlich meine Grenzen setzen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 375, text: "Ein gemeinsames Lachen zwischendurch entspannt den ganzen Arbeitstag.", author: "Arbeit & Zusammenarbeit" },
+            { id: 376, text: "Perfekt ist oft der Feind von fertig.", author: "Arbeit & Zusammenarbeit" },
+            { id: 377, text: "Ich bin dankbar für Kolleginnen und Kollegen, auf die Verlass ist.", author: "Arbeit & Zusammenarbeit" },
+            { id: 378, text: "Hinter schwierigem Verhalten steckt oft eigener Stress – ich nehme es nicht persönlich.", author: "Arbeit & Zusammenarbeit" },
+            { id: 379, text: "Auch eine kurze Pause macht meine Arbeit danach besser.", author: "Arbeit & Zusammenarbeit" },
+            { id: 380, text: "Ich muss nicht alles allein wissen; dafür gibt es das Team.", author: "Arbeit & Zusammenarbeit" },
+            { id: 381, text: "Heute achte ich bewusst darauf, was bei uns schon gut läuft.", author: "Arbeit & Zusammenarbeit" },
+            { id: 382, text: "Konstruktive Kritik betrifft eine Aufgabe, nicht meinen Wert als Mensch.", author: "Arbeit & Zusammenarbeit" },
+            { id: 383, text: "Gute Lösungen entstehen im Miteinander, nicht im Gegeneinander.", author: "Arbeit & Zusammenarbeit" },
+            { id: 384, text: "Ich darf Nein sagen zu neuen Aufgaben, wenn mein Tisch schon voll ist.", author: "Arbeit & Zusammenarbeit" },
+            { id: 385, text: "Ein ruhiger Ton entschärft oft die angespannteste Besprechung.", author: "Arbeit & Zusammenarbeit" },
+            { id: 386, text: "Ich bin mehr als meine Jobbezeichnung und meine To-do-Liste.", author: "Arbeit & Zusammenarbeit" },
+            { id: 387, text: "Ich darf nachfragen, wenn etwas unklar ist, statt zu raten.", author: "Arbeit & Zusammenarbeit" },
+            { id: 388, text: "Jede Person im Team bringt andere Stärken mit.", author: "Arbeit & Zusammenarbeit" },
+            { id: 389, text: "Feierabend heißt, die Verantwortung bis morgen ruhen zu lassen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 390, text: "Ich vertraue darauf, dass wir gemeinsam einen guten Weg finden.", author: "Arbeit & Zusammenarbeit" },
+            { id: 391, text: "Auch ein kleiner Fortschritt im Projekt ist ein Grund zur Freude.", author: "Arbeit & Zusammenarbeit" },
+            { id: 392, text: "Ich konzentriere mich auf das, was in meinem Einflussbereich liegt.", author: "Arbeit & Zusammenarbeit" },
+            { id: 393, text: "Wertschätzung im Kleinen macht Zusammenarbeit spürbar leichter.", author: "Arbeit & Zusammenarbeit" },
+            { id: 394, text: "Fehler bei der Arbeit sind Lernmaterial, kein Weltuntergang.", author: "Arbeit & Zusammenarbeit" },
+            { id: 395, text: "Ich traue mir zu, auch neue oder ungewohnte Aufgaben zu meistern.", author: "Arbeit & Zusammenarbeit" },
+            { id: 396, text: "Ein kurzes „Danke“ wirkt im Arbeitsalltag oft Wunder.", author: "Arbeit & Zusammenarbeit" },
+            { id: 397, text: "Ich bleibe ruhig, auch wenn um mich herum gerade viel gleichzeitig passiert.", author: "Arbeit & Zusammenarbeit" },
+            { id: 398, text: "Ich darf um Unterstützung bitten, wenn es zu viel wird.", author: "Arbeit & Zusammenarbeit" },
+            { id: 399, text: "Nicht jedes Problem anderer Menschen ist automatisch meine Aufgabe.", author: "Arbeit & Zusammenarbeit" },
+            { id: 400, text: "Heute begegne ich meinen Mitmenschen mit Offenheit und Geduld.", author: "Arbeit & Zusammenarbeit" },
+            { id: 401, text: "Klarheit in der Absprache spart allen Beteiligten Kraft und Zeit.", author: "Arbeit & Zusammenarbeit" },
+            { id: 402, text: "Ich bin stolz auf das, was ich fachlich und menschlich einbringe.", author: "Arbeit & Zusammenarbeit" },
+            { id: 403, text: "Manchmal bringt ein Perspektivwechsel im Gespräch die beste Idee.", author: "Arbeit & Zusammenarbeit" },
+            { id: 404, text: "Ich arbeite konzentriert, aber ohne mich selbst zu überfordern.", author: "Arbeit & Zusammenarbeit" },
+            { id: 405, text: "Ein freundlicher Blick am Morgen ist ein guter Start ins Miteinander.", author: "Arbeit & Zusammenarbeit" },
+            { id: 406, text: "Ich darf Aufgaben priorisieren – nicht alles hat Platz eins verdient.", author: "Arbeit & Zusammenarbeit" },
+            { id: 407, text: "Respektvolle Kommunikation ist stärker als Lautstärke.", author: "Arbeit & Zusammenarbeit" },
+            { id: 408, text: "Ich bin dankbar für jede gelungene Zusammenarbeit.", author: "Arbeit & Zusammenarbeit" },
+            { id: 409, text: "Auch an vollen Tagen darf Raum für Humor bleiben.", author: "Arbeit & Zusammenarbeit" },
+            { id: 410, text: "Ich vertraue meinem Können und meiner Erfahrung.", author: "Arbeit & Zusammenarbeit" },
+            { id: 411, text: "Wenn ein Gespräch hitzig wird, hilft ein tiefer Atemzug vor dem nächsten Satz.", author: "Arbeit & Zusammenarbeit" },
+            { id: 412, text: "Ich schätze Menschen, mit denen man ehrlich und unkompliziert reden kann.", author: "Arbeit & Zusammenarbeit" },
+            { id: 413, text: "Heute gebe ich mein Bestes im Rahmen meiner Möglichkeiten.", author: "Arbeit & Zusammenarbeit" },
+            { id: 414, text: "Unterschiedliche Meinungen sind kein Streit, sondern oft eine Bereicherung.", author: "Arbeit & Zusammenarbeit" },
+            { id: 415, text: "Ich lasse den Perfektionismus los und fokussiere mich auf gute Ergebnisse.", author: "Arbeit & Zusammenarbeit" },
+            { id: 416, text: "Mein Frieden ist wichtiger, als in jeder Diskussion recht zu behalten.", author: "Arbeit & Zusammenarbeit" },
+            { id: 417, text: "Ich darf stolz auf meine Verlässlichkeit sein.", author: "Arbeit & Zusammenarbeit" },
+            { id: 418, text: "Kleine Gesten der Hilfsbereitschaft machen das Arbeitsklima warm.", author: "Arbeit & Zusammenarbeit" },
+            { id: 419, text: "Ich nehme mir die Freiheit, in meinem gesunden Tempo zu arbeiten.", author: "Arbeit & Zusammenarbeit" },
+            { id: 420, text: "Gute Führung und gute Zusammenarbeit beginnen mit echtem Interesse am anderen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 421, text: "Ich kann Situationen beeinflussen, indem ich ruhig und sachlich bleibe.", author: "Arbeit & Zusammenarbeit" },
+            { id: 422, text: "Heute sehe ich die Stärken der Menschen, mit denen ich zu tun habe.", author: "Arbeit & Zusammenarbeit" },
+            { id: 423, text: "Ein unfertiger Tag ist kein schlechter Tag – morgen geht es weiter.", author: "Arbeit & Zusammenarbeit" },
+            { id: 424, text: "Ich traue mich, meine Ideen offen auszusprechen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 425, text: "Nicht jede Erwartung von außen ist realistisch oder meine Pflicht.", author: "Arbeit & Zusammenarbeit" },
+            { id: 426, text: "Ich bin dankbar für abwechslungsreiche Aufgaben und gute Gespräche.", author: "Arbeit & Zusammenarbeit" },
+            { id: 427, text: "Gelassenheit im Job heißt, den Überblick zu behalten, statt in Panik zu geraten.", author: "Arbeit & Zusammenarbeit" },
+            { id: 428, text: "Ich begegne anderen auf Augenhöhe.", author: "Arbeit & Zusammenarbeit" },
+            { id: 429, text: "Eine gut gesetzte Grenze schützt meine Energie für wichtige Aufgaben.", author: "Arbeit & Zusammenarbeit" },
+            { id: 430, text: "Heute nehme ich kleine Pannen im Arbeitsalltag mit Lockerheit.", author: "Arbeit & Zusammenarbeit" },
+            { id: 431, text: "Gemeinsam trägt sich vieles leichter als allein.", author: "Arbeit & Zusammenarbeit" },
+            { id: 432, text: "Ich bin fähig, schwierige Gespräche ruhig und fair zu führen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 433, text: "Es ist okay, nicht sofort auf jede Frage eine Antwort parat zu haben.", author: "Arbeit & Zusammenarbeit" },
+            { id: 434, text: "Ich freue mich über jedes ehrliche Miteinander im Team.", author: "Arbeit & Zusammenarbeit" },
+            { id: 435, text: "Meine Arbeit darf gut sein, ohne mich auszulaugen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 436, text: "Wer anderen Raum zum Reden gibt, erfährt oft das Wesentliche.", author: "Arbeit & Zusammenarbeit" },
+            { id: 437, text: "Ich lasse die schlechte Laune anderer nicht zu meiner eigenen werden.", author: "Arbeit & Zusammenarbeit" },
+            { id: 438, text: "Ich bin mutig genug, Dinge anzusprechen, die verbessert werden können.", author: "Arbeit & Zusammenarbeit" },
+            { id: 439, text: "Heute achte ich auf die kleinen Erfolge zwischendurch.", author: "Arbeit & Zusammenarbeit" },
+            { id: 440, text: "Dankbar auf das Gelungene zu schauen motiviert mehr als ständige Selbstkritik.", author: "Arbeit & Zusammenarbeit" },
+            { id: 441, text: "Ich darf Aufgaben abgeben oder teilen, wenn es sinnvoll ist.", author: "Arbeit & Zusammenarbeit" },
+            { id: 442, text: "Ein kühler Kopf und ein warmes Herz sind die beste Kombination im Beruf.", author: "Arbeit & Zusammenarbeit" },
+            { id: 443, text: "Ich bin wertvoll im Team, genau mit meiner Art.", author: "Arbeit & Zusammenarbeit" },
+            { id: 444, text: "Nicht jede Dringlichkeit anderer muss zu meinem Stress werden.", author: "Arbeit & Zusammenarbeit" },
+            { id: 445, text: "Ein offenes Ohr ist oft die beste Hilfe für Kolleginnen und Kollegen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 446, text: "Ich vertraue darauf, dass sich Lösungen im Austausch zeigen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 447, text: "Heute mache ich es mir bei der Arbeit nicht unnötig kompliziert.", author: "Arbeit & Zusammenarbeit" },
+            { id: 448, text: "Ich erkenne an, was ich heute schon alles erledigt habe.", author: "Arbeit & Zusammenarbeit" },
+            { id: 449, text: "Ehrlichkeit und Freundlichkeit schließen sich nicht aus.", author: "Arbeit & Zusammenarbeit" },
+            { id: 450, text: "Ich darf mir Pausen gönnen, ohne sie rechtfertigen zu müssen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 451, text: "Jede Herausforderung im Beruf stärkt meine Gelassenheit für das nächste Mal.", author: "Arbeit & Zusammenarbeit" },
+            { id: 452, text: "Ich bin dankbar für konstruktiven Austausch und gegenseitiges Vertrauen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 453, text: "Ich stehe zu meinen Entscheidungen und lerne aus den Ergebnissen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 454, text: "Ein Lächeln am Telefon oder im Meeting spürt man sofort.", author: "Arbeit & Zusammenarbeit" },
+            { id: 455, text: "Ich muss nicht allen gefallen, um gute Arbeit zu leisten.", author: "Arbeit & Zusammenarbeit" },
+            { id: 456, text: "Heute fokussiere ich mich auf das Machbare statt auf das Überwältigende.", author: "Arbeit & Zusammenarbeit" },
+            { id: 457, text: "Gute Zusammenarbeit lebt davon, dass man einander nichts nachträgt.", author: "Arbeit & Zusammenarbeit" },
+            { id: 458, text: "Ich habe schon viele berufliche Hürden gut gemeistert.", author: "Arbeit & Zusammenarbeit" },
+            { id: 459, text: "Ruhe in der Kommunikation schafft Vertrauen bei anderen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 460, text: "Ich darf Stolz empfinden, wenn etwas durch meinen Einsatz gelingt.", author: "Arbeit & Zusammenarbeit" },
+            { id: 461, text: "Manchmal ist ein kurzes Gespräch besser als zehn lange Nachrichten.", author: "Arbeit & Zusammenarbeit" },
+            { id: 462, text: "Ich bin dankbar für Momente im Job, in denen alles Hand in Hand geht.", author: "Arbeit & Zusammenarbeit" },
+            { id: 463, text: "Ich bewahre mir meine Lockerheit, auch wenn Termine näher rücken.", author: "Arbeit & Zusammenarbeit" },
+            { id: 464, text: "Jeder Mensch hat mal einen schwachen Tag – Nachsicht tut allen gut.", author: "Arbeit & Zusammenarbeit" },
+            { id: 465, text: "Ich vertraue meiner Intuition im Umgang mit Menschen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 466, text: "Heute lasse ich mich von Kleinigkeiten nicht aus der Ruhe bringen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 467, text: "Meine Energie ist begrenzt – ich setze sie bewusst ein.", author: "Arbeit & Zusammenarbeit" },
+            { id: 468, text: "Ein wertschätzendes Wort kann jemandem den ganzen Arbeitstag retten.", author: "Arbeit & Zusammenarbeit" },
+            { id: 469, text: "Ich bin offen für Feedback, ohne mich klein zu machen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 470, text: "Schritt für Schritt wird auch ein großes Projekt fertig.", author: "Arbeit & Zusammenarbeit" },
+            { id: 471, text: "Ich schätze die Vielfalt an Charakteren und Perspektiven um mich herum.", author: "Arbeit & Zusammenarbeit" },
+            { id: 472, text: "Ich darf nach getaner Arbeit zufrieden abschalten.", author: "Arbeit & Zusammenarbeit" },
+            { id: 473, text: "Mut im Job heißt auch, Verantwortung zu übernehmen und Neues zu wagen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 474, text: "Heute nehme ich das Positive in der Zusammenarbeit bewusst wahr.", author: "Arbeit & Zusammenarbeit" },
+            { id: 475, text: "Wenn ich ruhig bleibe, finde ich schneller die richtigen Worte.", author: "Arbeit & Zusammenarbeit" },
+            { id: 476, text: "Ich bin genug, auch an Tagen, an denen nicht alles rundläuft.", author: "Arbeit & Zusammenarbeit" },
+            { id: 477, text: "Zusammenhalt entsteht durch Verlässlichkeit im Alltag.", author: "Arbeit & Zusammenarbeit" },
+            { id: 478, text: "Ich lasse Perfektionsdruck los und arbeite mit klarem Fokus.", author: "Arbeit & Zusammenarbeit" },
+            { id: 479, text: "Ich bin dankbar für alles, was ich durch andere Menschen lernen darf.", author: "Arbeit & Zusammenarbeit" },
+            { id: 480, text: "Ein guter Teamgeist braucht keine großen Reden, sondern faire Taten.", author: "Arbeit & Zusammenarbeit" },
+            { id: 481, text: "Ich darf meinen eigenen Arbeitsstil schätzen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 482, text: "Nicht jedes Thema muss heute noch ausdiskutiert werden.", author: "Arbeit & Zusammenarbeit" },
+            { id: 483, text: "Ich begegne neuen Aufgaben mit Neugier statt mit Anspannung.", author: "Arbeit & Zusammenarbeit" },
+            { id: 484, text: "Freundliche Klarheit ist die beste Basis für jede Absprache.", author: "Arbeit & Zusammenarbeit" },
+            { id: 485, text: "Heute freue ich mich über gute Begegnungen im Arbeitsalltag.", author: "Arbeit & Zusammenarbeit" },
+            { id: 486, text: "Ich lasse mir meinen Selbstwert nicht von stressigen Phasen bestimmen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 487, text: "Wer Geduld mit anderen hat, spart sich selbst viel Ärger.", author: "Arbeit & Zusammenarbeit" },
+            { id: 488, text: "Ich bin gut aufgestellt für die Aufgaben dieses Tages.", author: "Arbeit & Zusammenarbeit" },
+            { id: 489, text: "Auch im Arbeitsalltag darf Leichtigkeit ihren Platz haben.", author: "Arbeit & Zusammenarbeit" },
+            { id: 490, text: "Ich danke mir selbst für meinen Einsatz und meine Ausdauer.", author: "Arbeit & Zusammenarbeit" },
+            { id: 491, text: "Konflikte lassen sich leichter lösen, wenn man das gemeinsame Ziel sieht.", author: "Arbeit & Zusammenarbeit" },
+            { id: 492, text: "Ich darf Dinge pragmatisch angehen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 493, text: "Mein Beitrag zählt, auch wenn er manchmal im Hintergrund passiert.", author: "Arbeit & Zusammenarbeit" },
+            { id: 494, text: "Heute nehme ich mir bewusst einen Moment zum Durchatmen zwischen zwei Terminen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 495, text: "Ein respektvolles Miteinander macht selbst anstrengende Tage erträglich.", author: "Arbeit & Zusammenarbeit" },
+            { id: 496, text: "Ich vertraue darauf, dass ich mit schwierigen Situationen souverän umgehen kann.", author: "Arbeit & Zusammenarbeit" },
+            { id: 497, text: "Dankbarkeit für gute Zusammenarbeit stärkt das ganze Umfeld.", author: "Arbeit & Zusammenarbeit" },
+            { id: 498, text: "Ich muss nicht alles kontrollieren, um ein gutes Ergebnis zu bekommen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 499, text: "Ich stehe freundlich und selbstbewusst zu meinem Standpunkt.", author: "Arbeit & Zusammenarbeit" },
+            { id: 500, text: "Ein lockerer Spruch zur richtigen Zeit löst manche Anspannung.", author: "Arbeit & Zusammenarbeit" },
+            { id: 501, text: "Ich bin dankbar für meine Fähigkeiten, Probleme praktisch zu lösen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 502, text: "Heute schaue ich auf das, was verbindet, statt auf das, was trennt.", author: "Arbeit & Zusammenarbeit" },
+            { id: 503, text: "Ich darf mir erlauben, Dinge Schritt für Schritt zu lernen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 504, text: "Gelassenheit am Arbeitsplatz ist ein Geschenk an mich und mein Umfeld.", author: "Arbeit & Zusammenarbeit" },
+            { id: 505, text: "Ich bin mehr als meine Leistung – mein Menschsein zählt zuerst.", author: "Arbeit & Zusammenarbeit" },
+            { id: 506, text: "Gute Fragen bringen ein Gespräch oft weiter als schnelle Urteile.", author: "Arbeit & Zusammenarbeit" },
+            { id: 507, text: "Ich lasse den Arbeitstag heute mit einem guten Gefühl ausklingen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 508, text: "Ich bin mutig genug, meinen eigenen Platz im Team einzunehmen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 509, text: "Kleine Fortschritte verdienen genauso Anerkennung wie große Meilensteine.", author: "Arbeit & Zusammenarbeit" },
+            { id: 510, text: "Ich bin dankbar für Humor, Fairness und gegenseitige Hilfe im Alltag.", author: "Arbeit & Zusammenarbeit" },
+            { id: 511, text: "Ruhe bewahren ist oft die professionellste Reaktion.", author: "Arbeit & Zusammenarbeit" },
+            { id: 512, text: "Ich begegne mir selbst nach einem langen Tag mit Freundlichkeit.", author: "Arbeit & Zusammenarbeit" },
+            { id: 513, text: "Gemeinsam lassen sich selbst komplexe Aufgaben Stück für Stück lösen.", author: "Arbeit & Zusammenarbeit" },
+            { id: 514, text: "Heute nehme ich die schönen Momente im Miteinander ganz bewusst mit.", author: "Arbeit & Zusammenarbeit" },
+            { id: 515, text: "Ich vertraue auf meine Stärke, meine Klarheit und meine Gelassenheit.", author: "Arbeit & Zusammenarbeit" },
+            { id: 516, text: "Ein guter Arbeitstag beginnt mit einem ruhigen Blick und einem freundlichen Wort.", author: "Arbeit & Zusammenarbeit" }
+        ];
+
+        // LocalStorage-Schlüssel
+        const STORAGE_KEYS = {
+            DAILY_DATE: 'sdt_daily_date_v1',
+            DAILY_QUOTE_ID: 'sdt_daily_quote_id_v1',
+            SEEN_IDS: 'sdt_seen_ids_v1',
+            FAVORITE_IDS: 'sdt_favorite_ids_v1',
+            ACTIVE_YEAR: 'sdt_active_year_v1'
+        };
+
+        // App-Status
+        let state = {
+            currentQuote: null,
+            dailyQuoteId: null,
+            activeDateKey: null,
+            seenIds: [],
+            favoriteIds: [],
+            isAnimating: false
+        };
+
+        // DOM-Elemente
+        const elDate = document.getElementById('current-date');
+        const elQuoteContainer = document.getElementById('quote-container');
+        const elQuoteText = document.getElementById('quote-text');
+        const elQuoteAuthorRow = document.getElementById('quote-author-row');
+        const elQuoteAuthor = document.getElementById('quote-author');
+        const elBadgeText = document.getElementById('badge-text');
+        const elDailyBadge = document.getElementById('daily-badge');
+        const elBtnNew = document.getElementById('btn-new-quote');
+        const elBtnFavorite = document.getElementById('btn-favorite');
+        const elIconHeart = document.getElementById('icon-heart');
+        const elFavBtnLabel = document.getElementById('fav-btn-label');
+        const elBtnCopy = document.getElementById('btn-copy');
+        const elBtnToggleFavs = document.getElementById('btn-toggle-favorites');
+        const elFavsPanel = document.getElementById('favorites-panel');
+        const elFavsList = document.getElementById('favorites-list');
+        const elFavsCount = document.getElementById('favorites-count');
+        const elIconChevron = document.getElementById('icon-chevron');
+        const elBtnBackToDaily = document.getElementById('btn-back-to-daily');
+        const elToast = document.getElementById('toast');
+        const elToastMsg = document.getElementById('toast-message');
+
+        let toastTimeout = null;
+
+        /**
+         * Gibt das heutige Datum im Format YYYY-MM-DD (lokale Zeitzone) zurück.
+         */
+        function getTodayKey(dateObj = new Date()) {
+            const year = dateObj.getFullYear();
+            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const day = String(dateObj.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        /**
+         * Formatiert das aktuelle Datum schön auf Deutsch inklusive dynamischer Jahreszahl.
+         */
+        function formatGermanDate(dateObj = new Date()) {
+            return dateObj.toLocaleDateString('de-DE', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        /**
+         * Aktualisiert die Datumsanzeige in der Kopfzeile stets aus dem aktuellen Systemdatum.
+         */
+        function updateDateDisplay(dateObj = new Date()) {
+            if (elDate) {
+                elDate.textContent = formatGermanDate(dateObj);
+            }
+        }
+
+        /**
+         * Lädt gespeicherte gesehene Sprüche und Favoriten sicher aus dem localStorage.
+         */
+        function loadStorage() {
+            try {
+                const rawSeen = localStorage.getItem(STORAGE_KEYS.SEEN_IDS);
+                const rawFavs = localStorage.getItem(STORAGE_KEYS.FAVORITE_IDS);
+
+                if (rawSeen) {
+                    const parsedSeen = JSON.parse(rawSeen);
+                    if (Array.isArray(parsedSeen)) {
+                        state.seenIds = parsedSeen.filter(id => QUOTES.some(q => q.id === id));
+                    }
+                }
+
+                if (rawFavs) {
+                    const parsedFavs = JSON.parse(rawFavs);
+                    if (Array.isArray(parsedFavs)) {
+                        state.favoriteIds = parsedFavs.filter(id => QUOTES.some(q => q.id === id));
+                    }
+                }
+            } catch (e) {
+                state.seenIds = [];
+                state.favoriteIds = [];
+            }
+        }
+
+        /**
+         * Speichert gesehene Sprüche und Favoriten sicher im localStorage.
+         */
+        function saveStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.SEEN_IDS, JSON.stringify(state.seenIds));
+                localStorage.setItem(STORAGE_KEYS.FAVORITE_IDS, JSON.stringify(state.favoriteIds));
+            } catch (e) {
+                // Ignorieren, falls Speicher blockiert oder voll ist
+            }
+        }
+
+        /**
+         * Wählt einen zufälligen, noch nicht gesehenen Spruch aus.
+         * Wenn alle Sprüche einmal entdeckt wurden, wird die Runde zurückgesetzt.
+         */
+        function pickUnseenRandomQuote(excludeId = null) {
+            let didReset = false;
+            let candidates = QUOTES.filter(q => !state.seenIds.includes(q.id) && q.id !== excludeId);
+
+            if (candidates.length === 0) {
+                const remainingWithoutExclude = QUOTES.filter(q => !state.seenIds.includes(q.id));
+                if (remainingWithoutExclude.length > 0) {
+                    candidates = remainingWithoutExclude;
+                } else {
+                    state.seenIds = [];
+                    didReset = true;
+                    candidates = QUOTES.filter(q => q.id !== excludeId);
+                    if (candidates.length === 0) {
+                        candidates = [...QUOTES];
+                    }
+                }
+            }
+
+            const randomIndex = Math.floor(Math.random() * candidates.length);
+            const selectedQuote = candidates[randomIndex];
+
+            if (selectedQuote && !state.seenIds.includes(selectedQuote.id)) {
+                state.seenIds.push(selectedQuote.id);
+            }
+            saveStorage();
+
+            return { quote: selectedQuote, didReset };
+        }
+
+        /**
+         * Zeigt eine dezente Toast-Nachricht am unteren Bildschirmrand an.
+         */
+        function showToast(message) {
+            if (!elToast || !elToastMsg) return;
+            elToastMsg.textContent = message;
+            elToast.classList.remove('opacity-0', 'translate-y-3');
+            elToast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                elToast.classList.remove('opacity-100', 'translate-y-0');
+                elToast.classList.add('opacity-0', 'translate-y-3');
+            }, 2800);
+        }
+
+        /**
+         * Initialisiert oder aktualisiert den automatischen "Spruch des Tages" für das aktuelle Datum
+         * und führt beim Jahreswechsel (Silvester -> Neujahr) eine saubere Jahres-Rotation durch.
+         */
+        function initDailyQuote(animateOnNewDay = false) {
+            const now = new Date();
+            const today = getTodayKey(now);
+            const currentYear = String(now.getFullYear());
+            let storedDate = null;
+            let storedId = null;
+            let storedYear = null;
+
+            updateDateDisplay(now);
+
+            try {
+                storedDate = localStorage.getItem(STORAGE_KEYS.DAILY_DATE);
+                storedId = parseInt(localStorage.getItem(STORAGE_KEYS.DAILY_QUOTE_ID), 10);
+                storedYear = localStorage.getItem(STORAGE_KEYS.ACTIVE_YEAR);
+            } catch (e) {
+                // Fallback falls localStorage blockiert ist
+            }
+
+            if (storedYear && storedYear !== currentYear) {
+                state.seenIds = [];
+                saveStorage();
+            }
+
+            try {
+                localStorage.setItem(STORAGE_KEYS.ACTIVE_YEAR, currentYear);
+            } catch (e) {
+                // Ignorieren falls Speicher voll/blockiert
+            }
+
+            const existingQuote = QUOTES.find(q => q.id === storedId);
+
+            if (storedDate === today && existingQuote) {
+                state.activeDateKey = today;
+                state.dailyQuoteId = existingQuote.id;
+                state.currentQuote = existingQuote;
+                if (!state.seenIds.includes(existingQuote.id)) {
+                    state.seenIds.push(existingQuote.id);
+                    saveStorage();
+                }
+            } else {
+                const { quote } = pickUnseenRandomQuote(storedId);
+                state.activeDateKey = today;
+                state.dailyQuoteId = quote.id;
+                state.currentQuote = quote;
+
+                try {
+                    localStorage.setItem(STORAGE_KEYS.DAILY_DATE, today);
+                    localStorage.setItem(STORAGE_KEYS.DAILY_QUOTE_ID, String(quote.id));
+                } catch (e) {
+                    // Ignorieren falls Speicher voll/blockiert
+                }
+
+                if (animateOnNewDay) {
+                    renderQuote(quote, true);
+                }
+            }
+        }
+
+        /**
+         * Überwacht laufend das Systemdatum (bei Tab-Fokus und um Mitternacht / Jahreswechsel),
+         * sodass Jahreszahl und Tagesspruch nahtlos umspringen, wenn die App geöffnet bleibt.
+         */
+        function startLiveCalendarWatcher() {
+            const checkDateRollover = () => {
+                const now = new Date();
+                const currentKey = getTodayKey(now);
+                updateDateDisplay(now);
+
+                if (state.activeDateKey && state.activeDateKey !== currentKey) {
+                    const isNewYear = state.activeDateKey.slice(0, 4) !== currentKey.slice(0, 4);
+                    initDailyQuote(true);
+                    if (isNewYear) {
+                        showToast(`Frohes neues Jahr ${now.getFullYear()}! Dein neuer Tagesspruch ist da.`);
+                    } else {
+                        showToast('Ein neuer Tag hat begonnen – dein neuer Tagesspruch ist da.');
+                    }
+                }
+            };
+
+            setInterval(checkDateRollover, 15000);
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    checkDateRollover();
+                }
+            });
+            window.addEventListener('focus', checkDateRollover);
+        }
+
+        /**
+         * Prüft, ob ein Spruch einen echten Zitierenden / Autor besitzt
+         * (Kategorien wie „Für das ganze Jahr“ oder „Arbeit & Zusammenarbeit“ werden ausgeblendet).
+         */
+        function getDisplayAuthor(quote) {
+            if (!quote || !quote.author) return '';
+            const hiddenCategories = ['Für das ganze Jahr', 'Arbeit & Zusammenarbeit'];
+            return hiddenCategories.includes(quote.author.trim()) ? '' : quote.author.trim();
+        }
+
+        /**
+         * Aktualisiert die UI-Elemente für das aktuell angezeigte Zitat.
+         */
+        function renderQuote(quote, animate = true) {
+            if (!quote) return;
+
+            const updateContent = () => {
+                state.currentQuote = quote;
+                elQuoteText.textContent = quote.text;
+                const displayAuthor = getDisplayAuthor(quote);
+                if (displayAuthor) {
+                    elQuoteAuthor.textContent = displayAuthor;
+                    elQuoteAuthorRow.classList.remove('hidden');
+                } else {
+                    elQuoteAuthor.textContent = '';
+                    elQuoteAuthorRow.classList.add('hidden');
+                }
+
+                // Badge aktualisieren (Tagesspruch vs. Zufällige Inspiration)
+                const isDaily = quote.id === state.dailyQuoteId;
+                if (isDaily) {
+                    elBadgeText.textContent = 'Heutiger Tagesspruch';
+                    elDailyBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#B7CEBE]/35 text-[#364D40] border border-[#B7CEBE]/60 transition-colors';
+                } else {
+                    elBadgeText.textContent = 'Zufällige Inspiration';
+                    elDailyBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#D5C9E2]/35 text-[#4C4159] border border-[#D5C9E2]/60 transition-colors';
+                }
+
+                // Favoriten-Herz Status aktualisieren
+                updateFavoriteButtonUI();
+            };
+
+            if (!animate) {
+                updateContent();
+                return;
+            }
+
+            // Sanfte Fade-Animation
+            state.isAnimating = true;
+            elQuoteContainer.classList.remove('quote-visible');
+            elQuoteContainer.classList.add('quote-hidden');
+
+            setTimeout(() => {
+                updateContent();
+                elQuoteContainer.classList.remove('quote-hidden');
+                elQuoteContainer.classList.add('quote-visible');
+                state.isAnimating = false;
+            }, 320);
+        }
+
+        /**
+         * Aktualisiert das Aussehen des Favoriten-Buttons passend zum aktuellen Spruch.
+         */
+        function updateFavoriteButtonUI() {
+            if (!state.currentQuote) return;
+            const isFav = state.favoriteIds.includes(state.currentQuote.id);
+
+            if (isFav) {
+                elIconHeart.setAttribute('fill', '#C98A90');
+                elIconHeart.classList.add('scale-110');
+                elFavBtnLabel.textContent = 'Gemerkt';
+                elBtnFavorite.classList.add('bg-[#E8C5C8]/25', 'border-[#E8C5C8]/60');
+            } else {
+                elIconHeart.setAttribute('fill', 'none');
+                elIconHeart.classList.remove('scale-110');
+                elFavBtnLabel.textContent = 'Merken';
+                elBtnFavorite.classList.remove('bg-[#E8C5C8]/25', 'border-[#E8C5C8]/60');
+            }
+        }
+
+        /**
+         * Rendert die Liste der gespeicherten Favoriten.
+         */
+        function renderFavoritesList() {
+            elFavsCount.textContent = state.favoriteIds.length;
+            elFavsList.innerHTML = '';
+
+            if (state.favoriteIds.length === 0) {
+                elFavsList.innerHTML = `
+                    <p class="text-sm text-watercolor-muted text-center py-6 italic">
+                        Du hast noch keine Sprüche mit dem Herzchen markiert.
+                    </p>
+                `;
+                return;
+            }
+
+            // Neueste Favoriten zuerst anzeigen
+            const reversedIds = [...state.favoriteIds].reverse();
+
+            reversedIds.forEach(id => {
+                const quote = QUOTES.find(q => q.id === id);
+                if (!quote) return;
+
+                const displayAuthor = getDisplayAuthor(quote);
+                const item = document.createElement('div');
+                item.className = 'p-4 rounded-2xl bg-white/75 border border-white flex items-start justify-between gap-3 transition-colors hover:bg-white';
+                
+                item.innerHTML = `
+                    <div class="cursor-pointer flex-1" data-select-id="${quote.id}">
+                        <p class="font-serif text-lg text-watercolor-ink italic leading-snug">„${quote.text}“</p>
+                        ${displayAuthor ? `<p class="text-xs font-semibold uppercase tracking-wider text-watercolor-muted mt-1.5">— ${displayAuthor}</p>` : ''}
+                    </div>
+                    <button type="button" data-remove-id="${quote.id}" title="Aus Favoriten entfernen" class="p-2 rounded-xl text-watercolor-muted hover:text-[#B8656D] hover:bg-[#E8C5C8]/25 transition-colors cursor-pointer shrink-0">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                `;
+
+                elFavsList.appendChild(item);
+            });
+        }
+
+        /**
+         * Kopiert den aktuellen Spruch (und bei echten Zitaten samt Autor) zuverlässig in die Zwischenablage.
+         */
+        function copyCurrentQuote() {
+            if (!state.currentQuote) return;
+            const displayAuthor = getDisplayAuthor(state.currentQuote);
+            const formatted = displayAuthor
+                ? `„${state.currentQuote.text}“ — ${displayAuthor}`
+                : `„${state.currentQuote.text}“`;
+
+            // Nutzung von execCommand('copy') für maximale Kompatibilität in iFrames
+            const textarea = document.createElement('textarea');
+            textarea.value = formatted;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast('Spruch in die Zwischenablage kopiert');
+                } else {
+                    showToast('Kopieren leider nicht möglich');
+                }
+            } catch (err) {
+                showToast('Kopieren leider nicht möglich');
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        // Event-Listener einrichten
+        elBtnNew.addEventListener('click', () => {
+            if (state.isAnimating) return;
+            const currentId = state.currentQuote ? state.currentQuote.id : null;
+            const { quote, didReset } = pickUnseenRandomQuote(currentId);
+            
+            renderQuote(quote, true);
+
+            if (didReset) {
+                showToast('Alle Sprüche entdeckt! Eine neue Runde beginnt.');
+            }
+        });
+
+        elBtnFavorite.addEventListener('click', () => {
+            if (!state.currentQuote) return;
+            const id = state.currentQuote.id;
+            const index = state.favoriteIds.indexOf(id);
+
+            if (index === -1) {
+                state.favoriteIds.push(id);
+                showToast('Zu deinen Lieblings-Sprüchen hinzugefügt');
+            } else {
+                state.favoriteIds.splice(index, 1);
+                showToast('Aus den Favoriten entfernt');
+            }
+
+            saveStorage();
+            updateFavoriteButtonUI();
+            renderFavoritesList();
+        });
+
+        elBtnCopy.addEventListener('click', copyCurrentQuote);
+
+        elBtnToggleFavs.addEventListener('click', () => {
+            const isHidden = elFavsPanel.classList.contains('hidden');
+            if (isHidden) {
+                elFavsPanel.classList.remove('hidden');
+                elIconChevron.classList.add('rotate-180');
+            } else {
+                elFavsPanel.classList.add('hidden');
+                elIconChevron.classList.remove('rotate-180');
+            }
+        });
+
+        elBtnBackToDaily.addEventListener('click', () => {
+            const dailyQuote = QUOTES.find(q => q.id === state.dailyQuoteId);
+            if (dailyQuote && state.currentQuote.id !== dailyQuote.id) {
+                renderQuote(dailyQuote, true);
+                showToast('Zurück beim heutigen Tagesspruch');
+            }
+        });
+
+        // Delegation für Klicks innerhalb der Favoriten-Liste
+        elFavsList.addEventListener('click', (e) => {
+            const removeBtn = e.target.closest('[data-remove-id]');
+            if (removeBtn) {
+                const idToRemove = parseInt(removeBtn.getAttribute('data-remove-id'), 10);
+                state.favoriteIds = state.favoriteIds.filter(id => id !== idToRemove);
+                saveStorage();
+                updateFavoriteButtonUI();
+                renderFavoritesList();
+                showToast('Aus den Favoriten entfernt');
+                return;
+            }
+
+            const selectArea = e.target.closest('[data-select-id]');
+            if (selectArea) {
+                const idToSelect = parseInt(selectArea.getAttribute('data-select-id'), 10);
+                const selectedQuote = QUOTES.find(q => q.id === idToSelect);
+                if (selectedQuote && selectedQuote.id !== state.currentQuote.id) {
+                    renderQuote(selectedQuote, true);
+                }
+            }
+        });
+
+        // App-Start
+        window.addEventListener('DOMContentLoaded', () => {
+            updateDateDisplay();
+            loadStorage();
+            initDailyQuote(false);
+            renderQuote(state.currentQuote, false);
+            renderFavoritesList();
+            startLiveCalendarWatcher();
+        });
+    </script>
+</body>
+</html>
